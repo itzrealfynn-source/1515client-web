@@ -189,9 +189,11 @@ const server = http.createServer(async (req, res) => {
       }
       delete db.tokens[u.session.token];
     }
+    // Reihenfolge wichtig: neue Nutzer haben noch keine session (null) -
+    // erst anlegen, dann Felder setzen.
+    if (!u.session) u.session = { since: now(), token: null };
     u.session.device = dev;
     u.lastSeen = now(); u.mcName = mc; u.loginCount++;
-    if (!u.session) u.session = { since: now(), token: null };
     const sess = u.session;
     sess.since = now(); sess.mcName = mc; sess.active = true;
     db.logins.push({ user: u.name, mcName: mc, time: now() });
