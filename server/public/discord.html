@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Der 1515client-Discord: Updates, Support, Modul-Vorstellung und Zugang. Ruhig, aufgeräumt, ohne Spam.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://1515client.de/discord">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1515client">
+<meta property="og:title" content="1515client – Discord">
+<meta property="og:description" content="Der 1515client-Discord: Updates, Support, Modul-Vorstellung und Zugang. Ruhig, aufgeräumt, ohne Spam.">
+<meta property="og:url" content="https://1515client.de/discord">
+<meta name="twitter:card" content="summary">
+<title>1515client – Discord</title>
+<style>
+  :root{
+    --bg:#0A0D12;
+    --bg-2:#0E1218;
+    --panel:#11161E;
+    --card:#151B25;
+    --card-hover:#1A222E;
+    --line:#232C3A;
+    --text:#E8EEF7;
+    --muted:#8B98A8;
+    --muted-2:#5E6B7C;
+    --accent:#4DD0E1;
+    --accent-2:#5A7FB5;
+    --radius:14px;
+    --shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 600px at 12% -10%, rgba(77,208,225,.10), transparent 60%),
+      radial-gradient(900px 500px at 95% 0%, rgba(90,127,181,.12), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.55 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Kopfzeile ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(14px);
+    background:rgba(10,13,18,.72);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .nav{display:flex;align-items:center;gap:14px;height:64px}
+  .mark{
+    width:30px;height:30px;border-radius:10px;
+    background:linear-gradient(145deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;
+    font-weight:800;font-size:10px;letter-spacing:.3px;color:#08121A;
+    box-shadow:0 6px 18px rgba(77,208,225,.35), inset 0 0 0 1px rgba(255,255,255,.35);
+  }
+  .wordmark{font-weight:700;letter-spacing:.4px}
+  .wordmark span{color:var(--muted-2);font-weight:600}
+  .nav .links{display:flex;gap:6px;margin-left:auto}
+  .nav .links a{
+    padding:7px 12px;border-radius:9px;color:var(--muted);font-size:13.5px;
+    transition:.18s;
+  }
+  .nav .links a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;border-radius:10px;font-weight:600;font-size:13.5px;
+    border:1px solid rgba(255,255,255,.10);
+    background:linear-gradient(145deg,var(--accent),var(--accent-2));
+    color:#07121A;box-shadow:0 8px 24px rgba(77,208,225,.28);
+    transition:transform .16s, box-shadow .16s;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(77,208,225,.38)}
+  .btn.ghost{
+    background:rgba(255,255,255,.04);color:var(--text);
+    border:1px solid var(--line);box-shadow:none;
+  }
+  .btn.ghost:hover{background:rgba(255,255,255,.07);box-shadow:none}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 40px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 12px;border-radius:999px;font-size:12px;
+    color:var(--accent);background:rgba(77,208,225,.09);
+    border:1px solid rgba(77,208,225,.22);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;margin:20px 0 12px;letter-spacing:-1px}
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--muted);max-width:600px;margin:0 auto 26px;font-size:16px}
+  .hero .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- Karten / Sektionen ---------- */
+  section{padding:34px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .sec-head h2{font-size:19px;margin:0;letter-spacing:-.2px}
+  .sec-head p{margin:4px 0 0;color:var(--muted-2);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .card{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.055);
+    border-radius:var(--radius);
+    padding:16px 16px 15px;
+    transition:transform .18s, background .18s, border-color .18s;
+  }
+  .card:hover{transform:translateY(-2px);background:var(--card-hover);border-color:rgba(77,208,225,.28)}
+  .card .ico{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:rgba(77,208,225,.10);border:1px solid rgba(77,208,225,.18);
+    margin-bottom:11px;font-size:14px;
+  }
+  .card h3{margin:0 0 5px;font-size:14.5px;letter-spacing:-.1px}
+  .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+  .card .tag{
+    display:inline-block;margin-top:10px;font-size:11.5px;color:var(--muted-2);
+    border:1px solid var(--line);border-radius:6px;padding:2px 7px;
+  }
+
+  /* Kanal-Liste */
+  .channels{background:var(--panel);border:1px solid rgba(255,255,255,.055);border-radius:var(--radius);overflow:hidden}
+  .chan{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.045)}
+  .chan:last-child{border-bottom:none}
+  .chan .hash{color:var(--muted-2);font-size:15px;width:14px;text-align:center}
+  .chan .name{font-weight:600;font-size:13.5px}
+  .chan .desc{color:var(--muted-2);font-size:12.5px;margin-left:auto;text-align:right}
+
+  /* Rollen */
+  .roles{display:flex;flex-wrap:wrap;gap:8px}
+  .role{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;
+    font-size:12.5px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  }
+  .role i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+  /* Regeln */
+  .rules{counter-reset:r;display:grid;gap:8px}
+  .rule{
+    display:flex;gap:12px;padding:12px 14px;border-radius:10px;
+    background:var(--card);border:1px solid rgba(255,255,255,.05);
+    font-size:13.5px;color:var(--muted);
+  }
+  .rule b{color:var(--text);font-weight:600}
+  .rule .n{
+    flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    background:rgba(77,208,225,.10);color:var(--accent);font-size:11.5px;font-weight:700;
+  }
+
+  /* Copy-Boxen */
+  .copygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .copy{
+    background:var(--card);border:1px solid rgba(255,255,255,.055);border-radius:var(--radius);
+    padding:14px;position:relative;
+  }
+  .copy h4{margin:0 0 8px;font-size:12.5px;color:var(--muted-2);font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+  .copy pre{
+    margin:0;white-space:pre-wrap;word-break:break-word;
+    font:12.5px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace;
+    color:var(--text);background:rgba(0,0,0,.25);border-radius:9px;padding:11px;
+    max-height:260px;overflow:auto;
+  }
+  .copy button{
+    position:absolute;top:10px;right:10px;
+    font:600 11.5px "Inter",sans-serif;color:var(--accent);
+    background:rgba(77,208,225,.10);border:1px solid rgba(77,208,225,.25);
+    border-radius:7px;padding:4px 9px;cursor:pointer;transition:.15s;
+  }
+  .copy button:hover{background:rgba(77,208,225,.18)}
+
+  footer{
+    margin-top:26px;padding:26px 0 40px;border-top:1px solid rgba(255,255,255,.06);
+    color:var(--muted-2);font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+  }
+  footer .sp{margin-left:auto}
+  @media(max-width:640px){
+    .chan .desc{display:none}
+    .hero{padding:48px 0 24px}
+    .nav .links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="mark">1515</div>
+    <div class="wordmark">1515<span>CLIENT</span></div>
+    <nav class="links">
+      <a href="#module">Module</a>
+      <a href="#zugang">Zugang</a>
+      <a href="#aufbau">Aufbau</a>
+      <a href="#kanaele">Kanäle</a>
+      <a href="#rollen">Rollen</a>
+      <a href="#regeln">Regeln</a>
+      <a href="#texte">Vorlagen</a>
+    </nav>
+    <a class="btn" href="#join">Beitreten</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="badge"><span class="dot"></span> Offizielle Community</div>
+    <h1>Der <em>1515client</em><br>Discord</h1>
+    <p class="sub">
+      Updates, Support und Zugang an einem Ort – ruhig, aufgeräumt und ohne Spam.
+      Genau wie die Website: klare Linien, wenige Farben, alles dort wo man es erwartet.
+    </p>
+    <div class="row">
+      <a class="btn" href="#join">Server beitreten</a>
+      <a class="btn ghost" href="#aufbau">Aufbau ansehen</a>
+    </div>
+  </section>
+
+  <!-- Module -->
+  <section id="module">
+    <div class="sec-head">
+      <div>
+        <h2>Was der Client kann</h2>
+        <p>27 Module in 6 Kategorien – so wird es auf dem Server vorgestellt.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">⚔</div>
+        <h3>Combat</h3>
+        <p>KillAura · CrystalAura · Surround · AutoTrap · AutoTotem<br>
+        Kristall-PvP mit Auto-Place, Trap-Erkennung und Totem-Handling.</p>
+      </div>
+      <div class="card">
+        <div class="ico">➤</div>
+        <h3>Movement</h3>
+        <p>Sprint · Speed · Flight · BoatFly · NoFall · Velocity · Scaffold<br>
+        Schneller unterwegs, kein Fallschaden, kein Knockback.</p>
+      </div>
+      <div class="card">
+        <div class="ico">◉</div>
+        <h3>Render</h3>
+        <p>Fullbright · EntityESP · BlockESP · StorageESP · Tracer · NoRender · CustomSky<br>
+        Spieler, Blöcke und Kisten durch Wände sehen, eigener Himmel.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⛏</div>
+        <h3>World</h3>
+        <p>XRay · ChunkFinder · Nuker<br>
+        Erze finden, Chunks scannen, Bereiche in Sekunden leeren.</p>
+      </div>
+      <div class="card">
+        <div class="ico">☰</div>
+        <h3>Player</h3>
+        <p>AutoTool · AutoEat · Obsec<br>
+        Bestes Werkzeug automatisch, Essen bei Hunger, Minecraft-Obsec.</p>
+      </div>
+      <div class="card">
+        <div class="ico">✦</div>
+        <h3>Misc</h3>
+        <p>HUD · Timer · Discord<br>
+        Modul-Liste, Spotify-Anzeige, Game-Speed und Discord-Verknüpfung.</p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="card">
+        <div class="ico">▣</div>
+        <h3>Menü &amp; Bedienung</h3>
+        <p>Rechts-Shift öffnet das Menü · Ctrl+L Login · Ende zum Abmelden.<br>
+        Tastenbelegung pro Modul, 5 Slots mit Start-Slot beim Anmelden.</p>
+      </div>
+      <div class="card">
+        <div class="ico">↧</div>
+        <h3>Anforderungen</h3>
+        <p>Minecraft 1.21.11 · Fabric Loader 0.18.4 · Java 21+<br>
+        Ein Zugang = eine Person, Login im Spiel oder im Dashboard.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚑</div>
+        <h3>Hinweis</h3>
+        <p>ESP, X-Ray, KillAura und Flight sind auf öffentlichen Servern verboten – Nutzung auf eigene Gefahr.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zugang -->
+  <section id="zugang">
+    <div class="sec-head">
+      <div>
+        <h2>Wie du den Client bekommst</h2>
+        <p>Kein freier Download – zwei Wege, beide über fynn1515.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">⌂</div>
+        <h3>1 · Über die Website</h3>
+        <p>Auf der Seite „Jetzt holen“ klicken, Zugang anfragen, dann im Dashboard anmelden und die aktuelle Version herunterladen.</p>
+        <span class="tag">1515client.local/zugang</span>
+      </div>
+      <div class="card">
+        <div class="ico">✉</div>
+        <h3>2 · Per Discord-DM</h3>
+        <p>Schreib fynn1515 direkt eine DM mit deinem Minecraft-Namen. Antwort meist am selben Tag.</p>
+        <span class="tag">DM an fynn1515</span>
+      </div>
+      <div class="card">
+        <div class="ico">↻</div>
+        <h3>Updates</h3>
+        <p>Jede neue Version wird in <b>#updates</b> angekündigt und in <b>#changelog</b> vollständig dokumentiert.</p>
+        <span class="tag">#updates · #changelog</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aufbau -->
+  <section id="aufbau">
+    <div class="sec-head">
+      <div>
+        <h2>Aufbau</h2>
+        <p>So ist der Server gegliedert – fünf Bereiche, sonst nichts.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">◈</div>
+        <h3>Start</h3>
+        <p>Willkommen, Regeln, Ankündigungen. Der erste Blick nach dem Beitritt.</p>
+        <span class="tag">schreibgeschützt</span>
+      </div>
+      <div class="card">
+        <div class="ico">⌁</div>
+        <h3>Community</h3>
+        <p>Chat, Vorstellungen, Media und Vorschläge für neue Module.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚙</div>
+        <h3>1515client</h3>
+        <p>Updates, Changelog, Module-Liste und Bug-Reports.</p>
+      </div>
+      <div class="card">
+        <div class="ico">✦</div>
+        <h3>Zugang</h3>
+        <p>Support-Tickets und Zugang per DM an fynn1515 – kein freier Download.</p>
+        <span class="tag">nur Team</span>
+      </div>
+      <div class="card">
+        <div class="ico">◆</div>
+        <h3>Team</h3>
+        <p>Interner Bereich für Moderation, Logs und Planung.</p>
+        <span class="tag">privat</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kanäle -->
+  <section id="kanaele">
+    <div class="sec-head">
+      <div>
+        <h2>Kanäle</h2>
+        <p>15 Kanäle in 5 Kategorien – exakt so anlegen.</p>
+      </div>
+    </div>
+    <div class="channels">
+      <div class="chan"><span class="hash">#</span><span class="name">willkommen</span><span class="desc">Kurze Vorstellung des Clients</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">regeln</span><span class="desc">Hausordnung</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">ankündigungen</span><span class="desc">Neue Versionen, Wartungen</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">chat</span><span class="desc">Allgemeiner Austausch</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">vorstellungen</span><span class="desc">Neu hier? Kurz Hallo sagen</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">media</span><span class="desc">Clips, Screenshots, Configs</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">vorschläge</span><span class="desc">Ideen für Module und UI</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">updates</span><span class="desc">Version, Datum, Änderungen</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">changelog</span><span class="desc">Vollständige Versionshistorie</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">module</span><span class="desc">Alle 28 Module mit Tastenbelegung</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">bug-reports</span><span class="desc">Fehler mit Log und Screenshot</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">support</span><span class="desc">Hilfe bei Login und Setup</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">zugang</span><span class="desc">Anfragen – nur per DM an fynn1515</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">team-chat</span><span class="desc">Intern</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">team-logs</span><span class="desc">Moderation, Zugänge</span></div>
+    </div>
+  </section>
+
+  <!-- Rollen -->
+  <section id="rollen">
+    <div class="sec-head">
+      <div>
+        <h2>Rollen</h2>
+        <p>Vier Rollen, nach Wichtigkeit sortiert.</p>
+      </div>
+    </div>
+    <div class="roles">
+      <span class="role"><i style="background:#4DD0E1"></i> Owner – fynn1515</span>
+      <span class="role"><i style="background:#5A7FB5"></i> Team</span>
+      <span class="role"><i style="background:#7EE787"></i> Member</span>
+      <span class="role"><i style="background:#5E6B7C"></i> Neu</span>
+    </div>
+  </section>
+
+  <!-- Regeln -->
+  <section id="regeln">
+    <div class="sec-head">
+      <div>
+        <h2>Regeln</h2>
+        <p>Kurz gehalten – dafür gilt jede davon.</p>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule"><span class="n">1</span><span><b>Kein Weiterverkauf.</b> Zugänge, Dateien und Configs bleiben bei dir.</span></div>
+      <div class="rule"><span class="n">2</span><span><b>Kein Account-Sharing.</b> Ein Zugang = eine Person.</span></div>
+      <div class="rule"><span class="n">3</span><span><b>Kein Spam.</b> Werbung, Invites und Massen-DMs sind raus.</span></div>
+      <div class="rule"><span class="n">4</span><span><b>Respekt.</b> Keine Beleidigungen, kein Drama, keine Politik.</span></div>
+      <div class="rule"><span class="n">5</span><span><b>Support öffentlich.</b> Fragen in <b>#support</b>, nicht per DM ans Team.</span></div>
+      <div class="rule"><span class="n">6</span><span><b>Zugang nur über fynn1515.</b> Anfragen in <b>#zugang</b> oder per DM.</span></div>
+      <div class="rule"><span class="n">7</span><span><b>Keine Cheats an Dritte.</b> Screenshots vom Client bleiben im Server.</span></div>
+    </div>
+  </section>
+
+  <!-- Vorlagen -->
+  <section id="texte">
+    <div class="sec-head">
+      <div>
+        <h2>Vorlagen</h2>
+        <p>Texte zum Einfügen – passen farblich und im Ton zur Website.</p>
+      </div>
+    </div>
+    <div class="copygrid">
+
+      <div class="copy">
+        <h4>#willkommen</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**1515client**
+
+Modernes Fabric-Client-Menü für Minecraft 1.21.11 – klare Linien,
+wenige Farben, alles dort wo man es erwartet.
+
+› 28 Module: ESP, Fly, Crystal-PvP, ChunkFinder, Nuker, Obsec
+› Slots: 5 Profile speichern, Start-Slot lädt beim Anmelden
+› Ein Zugang = eine Person
+
+**Zugang** bekommst du per DM an &lt;@fynn1515&gt;.
+Kein freier Download.</pre>
+      </div>
+
+      <div class="copy">
+        <h4>#regeln</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**Regeln**
+
+1. Kein Weiterverkauf von Zugängen, Dateien oder Configs.
+2. Kein Account-Sharing – ein Zugang = eine Person.
+3. Kein Spam, keine Werbung, keine Invites.
+4. Respekt: keine Beleidigungen, kein Drama.
+5. Fragen in #support, nicht per DM ans Team.
+6. Zugang nur über fynn1515 (#zugang oder DM).
+7. Screenshots und Clips bleiben im Server.
+
+Verstoß = Timeout, bei Wiederholung Ban.</pre>
+      </div>
+
+      <div class="copy">
+        <h4>#updates (Beispiel)</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**Version 2.0.0** · Fabric 1.21.11
+
+Neu
+› Menü in Grau, leicht durchsichtig
+› Reiter „Slots“ mit 5 Profilen + Start-Slot
+› Spotify-Anzeige unten rechts
+› Tastenbelegung pro Modul
+
+Behoben
+› Checkerboard im Menü (Texturen ersetzt)
+› Klick auf die Reiter traf daneben
+
+Download im Dashboard: https://1515client.local</pre>
+      </div>
+
+      <div class="copy">
+        <h4>#zugang</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**Zugang anfragen**
+
+Es gibt keinen freien Download.
+Schreib fynn1515 eine DM mit:
+
+› deinem Minecraft-Namen
+› dem Grund (z. B. PvP, Config-Bau)
+
+Antwort kommt meist am selben Tag.
+Ein Zugang gilt für eine Person – nicht zum Teilen.</pre>
+      </div>
+
+      <div class="copy">
+        <h4>#module</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**Module (28)**
+
+Combat   KillAura · CrystalAura · Surround · AutoTrap · AutoTotem
+Movement Sprint · Speed · Flight · BoatFly · NoFall · Velocity · Scaffold
+Render   Fullbright · EntityESP · BlockESP · StorageESP · Tracer ·
+         NoRender · CustomSky · XRay · HUD
+World    ChunkFinder · Nuker · AutoTool · AutoEat
+Misc     Obsec · Timer · Discord
+
+Menü: Rechts-Shift · Login: Ctrl+L · Logout: Ende</pre>
+      </div>
+
+      <div class="copy">
+        <h4>#bug-reports</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**Bug melden**
+
+› Version: (z. B. 2.0.0)
+› Fabric Loader: (z. B. 0.18.4)
+› Was passiert:
+› Was sollte passieren:
+› Screenshot / Log:
+› Schon neu gestartet? ja / nein</pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section id="join">
+    <div class="sec-head">
+      <div>
+        <h2>Beitreten</h2>
+        <p>Invite eintragen, sobald der Server existiert.</p>
+      </div>
+    </div>
+    <div class="copygrid">
+      <div class="copy">
+        <h4>Invite-Link</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>https://discord.gg/DEIN-INVITE</pre>
+      </div>
+      <div class="copy">
+        <h4>Server-Symbol</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>Datei: 1515-discord-icon.png (512 × 512)
+Verlauf: #4DD0E1 → #5A7FB5, Schriftzug „1515“ dunkel.</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="mark" style="width:22px;height:22px;border-radius:7px;font-size:8px">1515</div>
+    <span>1515client · Community-Plan</span>
+    <span class="sp">Discord · 1.21.11 · Fabric</span>
+  </footer>
+
+</div>
+
+<script>
+  function cp(btn){
+    const text = btn.parentElement.querySelector('pre').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const old = btn.textContent;
+      btn.textContent = 'Kopiert';
+      setTimeout(() => btn.textContent = old, 1200);
+    });
+  }
+</script>
+</body>
+</html>

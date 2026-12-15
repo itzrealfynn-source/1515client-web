@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1515client – Website</title>
+<meta name="description" content="1515client – Fabric-Client für Minecraft 1.21.11. 27 Module, Crystal-PvP, CustomSky, Slots, HUD.">
+<meta property="og:title" content="1515client">
+<meta property="og:description" content="Der stärkste Client für Minecraft 1.21.11 – 27 Module, Crystal-PvP, CustomSky.">
+<meta property="og:type" content="website">
+<style>
+/* ---------- Umschalter / Navigation ---------- */
+#pagenav{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:4px;flex-wrap:wrap;
+  padding:6px 10px;background:rgba(8,11,16,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.08);font:12.5px "Segoe UI",system-ui,sans-serif}
+#pagenav a{color:#8B98A8;text-decoration:none;padding:5px 10px;border-radius:7px}
+#pagenav a:hover{background:rgba(255,255,255,.06);color:#E8EEF7}
+#pagenav a.on{background:rgba(77,208,225,.14);color:#4DD0E1}
+.page{display:none;padding-top:34px}
+.page.on{display:block}
+/* ===== index ===== */
+
+:root{--bg:#080b11;--card:#0f141d;--card2:#121926;--fg:#eaf2fa;--accent:#a8c6e8;--mut:#7d8b9c;--ok:#3ddc97;--bad:#ff6b6b;--discord:#5865f2}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(900px 520px at 50% -8%,#16233a 0%,var(--bg) 60%);color:var(--fg);min-height:100vh}
+.card{background:var(--card);padding:30px 30px 24px;border-radius:16px;width:min(440px,100%);box-shadow:0 20px 60px #000a;border:1px solid #1f2836}
+h1{margin:0 0 2px;color:var(--accent);font-size:24px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 18px}
+label{display:block;font-size:12px;color:var(--mut);margin:14px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #2b3445;background:#0b0f15;color:var(--fg);font-size:15px}
+input:focus{outline:none;border-color:var(--accent)}
+button{width:100%;padding:12px;margin-top:14px;border-radius:9px;border:0;background:var(--accent);color:#04222a;font-weight:700;font-size:15px;cursor:pointer}
+button.discord{background:var(--discord);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+.msg{min-height:1.5em;margin-top:12px;font-size:13.5px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hint{margin-top:18px;font-size:12.5px;color:var(--mut);line-height:1.6;border-top:1px solid #1f2836;padding-top:14px}
+.hint b{color:var(--fg)}
+h2{font-size:16px;margin:0 0 10px;color:var(--fg)}
+.features{border-top:1px solid #1f2836;padding-top:14px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.feat{background:#0b0f15;border:1px solid #1f2836;border-radius:9px;padding:8px 10px;font-size:12px;color:var(--mut);line-height:1.45}
+.feat b{display:block;color:var(--accent);font-size:12.5px;margin-bottom:2px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions button{margin-top:0}
+.actions .primary{background:var(--accent);color:#04222a}
+.warn{color:#ff9b93;font-size:11.5px;margin:10px 0 0;line-height:1.5}
+#loginBox{margin-top:16px;border-top:1px solid #1f2836;padding-top:6px}
+
+header{display:flex;align-items:center;gap:26px;padding:16px 40px;max-width:1400px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px}
+.logo .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#5a7fb5);display:grid;place-items:center;color:#0a1018;font-size:10px;font-weight:900;letter-spacing:-.6px;box-shadow:0 0 0 1px #ffffff22,0 4px 14px #00000055}
+nav{display:flex;gap:22px;margin-left:40px;font-size:14px}
+nav a{color:var(--mut);text-decoration:none}
+nav a.on,nav a:hover{color:var(--fg)}
+.top{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.pill{background:var(--accent);color:#0a1018;padding:9px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:13px}
+.hero{min-height:calc(100vh - 90px);display:grid;place-items:center;text-align:center;padding:0 20px 60px}
+.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.03;letter-spacing:-2px;margin:0 0 16px;font-weight:800}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{color:var(--mut);font-size:16px;margin:0 0 30px}
+.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .btns a,.hero .btns button{width:auto;margin:0;padding:14px 30px;border-radius:999px;font-size:14.5px;text-decoration:none;display:inline-block}
+.hero .btns .ghost{background:transparent;border:1px solid #2a3646;color:var(--fg)}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:20}
+.modal.on{display:grid}
+.card{background:var(--card);padding:30px 30px 24px;border-radius:16px;width:min(440px,100%);box-shadow:0 20px 60px #000a;border:1px solid #1f2836;position:relative}
+.card .x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;width:auto;padding:0;margin:0}
+h1.cardtitle{margin:0 0 2px;color:var(--accent);font-size:24px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 6px}
+label{display:block;font-size:12px;color:var(--mut);margin:14px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #2b3445;background:#0b0f15;color:var(--fg);font-size:15px}
+input:focus{outline:none;border-color:var(--accent)}
+.card button{width:100%;padding:12px;margin-top:14px;border-radius:9px;border:0;background:var(--accent);color:#0a1018;font-weight:700;font-size:15px;cursor:pointer}
+.card button.discord{background:var(--discord);color:#fff}
+.msg{min-height:1.4em;margin-top:10px;font-size:13.5px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hint{margin-top:14px;font-size:12px;color:var(--mut);line-height:1.6;border-top:1px solid #1f2836;padding-top:12px}
+
+/* --- Animationen --- */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:.9}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.anim{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.hero .halo{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(120px);background:radial-gradient(circle,#2b4a72 0%,transparent 65%);animation:glow 7s ease-in-out infinite;z-index:-1}
+.hero{position:relative;overflow:hidden}
+.hero .btns a,.hero .btns button{transition:transform .2s,filter .2s,background .2s,border-color .2s}
+.hero .btns a:hover,.hero .btns button:hover{transform:translateY(-3px);filter:brightness(1.1)}
+nav a{position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;bottom:-5px;height:1.5px;width:0;background:var(--accent);transition:width .25s}
+nav a:hover::after{width:100%}
+.pill{transition:transform .2s,filter .2s}
+.pill:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.modal{animation:none;backdrop-filter:blur(3px)}
+.modal.on{animation:fade .22s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal.on .card{animation:pop .28s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.hero h1{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.hero p{animation:rise .7s .1s cubic-bezier(.2,.8,.2,1) both}
+.hero .btns{animation:rise .7s .2s cubic-bezier(.2,.8,.2,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== modules ===== */
+
+:root{--bg:#080b11;--card:#0f141d;--card2:#121926;--fg:#eaf2fa;--accent:#a8c6e8;--mut:#7d8b9c;--ok:#3ddc97;--risk:#f0b429;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#16233a 0%,var(--bg) 60%);color:var(--fg);font-family:system-ui,-apple-system,sans-serif}
+header{display:flex;align-items:center;gap:26px;padding:16px 40px;max-width:1400px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px}
+.logo .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#5a7fb5);display:grid;place-items:center;color:#0a1018;font-size:10px;font-weight:900;letter-spacing:-.6px;box-shadow:0 0 0 1px #ffffff22,0 4px 14px #00000055}
+nav{display:flex;gap:22px;margin-left:40px;font-size:14px}
+nav a{color:var(--mut);text-decoration:none}
+nav a.on,nav a:hover{color:var(--fg)}
+.top{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.pill{background:var(--accent);color:#0a1018;padding:9px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:13px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 24px 80px}
+h1{text-align:center;font-size:46px;margin:26px 0 6px;letter-spacing:-1px}
+.sub{text-align:center;color:var(--mut);margin:0 0 26px;font-size:15px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.badge{border:1px solid #23303f;border-radius:999px;padding:7px 15px;font-size:13px;display:flex;align-items:center;gap:7px;color:var(--fg)}
+.badge .dot{width:8px;height:8px;border-radius:50%}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.tab{background:#111823;border:1px solid #1e2836;color:var(--mut);padding:9px 16px;border-radius:10px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--accent);color:#0a1018;font-weight:700;border-color:var(--accent)}
+.cat{margin-bottom:26px}
+.cathead{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
+.cathead h2{font-size:17px;margin:0}
+.cathead span{color:var(--mut);font-size:12.5px}
+.rows{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.row{background:var(--card2);border:1px solid #1a2432;border-radius:9px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px}
+.row{cursor:default;transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s,box-shadow .2s}
+.row:hover{transform:translateY(-2px);border-color:#2e4159;background:#16202e;box-shadow:0 8px 22px #0006}
+.row.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,0 10px 26px #0007}
+.row .sw{width:9px;height:9px;border-radius:50%;background:#2b3445;transition:background .2s,box-shadow .2s}
+.row.on .sw{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.cat{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tab{transition:background .2s,color .2s,transform .15s,border-color .2s}
+.tab:hover{transform:translateY(-1px);border-color:#2e4159;color:var(--fg)}
+.tab:active{transform:scale(.97)}
+h1{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.note{max-width:1100px;margin:0 auto;padding:0 24px 60px;color:var(--mut);font-size:12.5px;line-height:1.7}
+@media(max-width:820px){.rows{grid-template-columns:1fr}nav{display:none}}
+
+/* ===== zugang ===== */
+
+:root{--bg:#080b11;--card:#0f141d;--card2:#121926;--fg:#eaf2fa;--accent:#a8c6e8;--mut:#7d8b9c;--ok:#3ddc97;--discord:#5865f2}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 520px at 50% -8%,#16233a 0%,var(--bg) 60%);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:26px;padding:16px 40px;max-width:1400px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px}
+.logo .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#5a7fb5);display:grid;place-items:center;color:#0a1018;font-size:10px;font-weight:900;letter-spacing:-.6px;box-shadow:0 0 0 1px #ffffff22,0 4px 14px #00000055}
+nav{display:flex;gap:22px;margin-left:40px;font-size:14px}
+nav a{color:var(--mut);text-decoration:none}nav a.on,nav a:hover{color:var(--fg)}
+.top{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.pill{background:var(--accent);color:#0a1018;padding:9px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:13px}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.anim{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.2px;margin:0 0 10px;text-align:center}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{color:var(--mut);text-align:center;margin:0 0 30px;font-size:15px}
+.card{background:var(--card);border:1px solid #1a2432;border-radius:18px;padding:26px 28px;margin-bottom:16px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#2c3d54}
+.steps{display:grid;gap:12px;margin-top:4px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card2);border:1px solid #1a2432;border-radius:12px;padding:14px 16px;transition:transform .2s,border-color .2s}
+.step:hover{transform:translateX(4px);border-color:#2f4560}
+.num{flex:0 0 28px;height:28px;border-radius:9px;background:#1a2433;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--accent)}
+.step b{display:block;font-size:14px;margin-bottom:3px}
+.step p{margin:0;color:var(--mut);font-size:13px;line-height:1.55}
+.dcname{display:flex;align-items:center;gap:10px;background:#0b1220;border:1px solid #22334a;border-radius:11px;padding:12px 14px;margin:14px 0 6px}
+.dcname code{font-family:ui-monospace,monospace;font-size:17px;color:var(--fg);letter-spacing:.4px}
+.copy{margin-left:auto;background:#1c2a3d;border:0;color:var(--fg);border-radius:8px;padding:8px 14px;font-size:12.5px;cursor:pointer;transition:background .2s}
+.copy:hover{background:#27394f}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.primary{background:var(--discord);color:#fff}
+.btn.ghost{background:transparent;border:1px solid #2a3646;color:var(--fg)}
+.note{color:var(--mut);font-size:12.5px;line-height:1.7;margin:0}
+.warnbar{display:flex;gap:10px;align-items:center;background:#211a08;border:1px solid #4a3a14;color:#f0b429;border-radius:12px;padding:12px 16px;font-size:12.5px;margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#16233a;border:1px solid #2c3d54;color:var(--fg);padding:11px 20px;border-radius:999px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){nav{display:none}}
+
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:5px}
+input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #2b3445;background:#0b0f15;color:var(--fg);font-size:15px;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #a8c6e822}
+.lmsg{min-height:1.3em;margin-top:10px;font-size:13px;color:#ff6b6b}
+@media(max-width:640px){.formgrid{grid-template-columns:1fr}}
+
+/* ===== discord ===== */
+
+  :root{
+    --bg:#0A0D12;
+    --bg-2:#0E1218;
+    --panel:#11161E;
+    --card:#151B25;
+    --card-hover:#1A222E;
+    --line:#232C3A;
+    --text:#E8EEF7;
+    --muted:#8B98A8;
+    --muted-2:#5E6B7C;
+    --accent:#4DD0E1;
+    --accent-2:#5A7FB5;
+    --radius:14px;
+    --shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 600px at 12% -10%, rgba(77,208,225,.10), transparent 60%),
+      radial-gradient(900px 500px at 95% 0%, rgba(90,127,181,.12), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.55 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Kopfzeile ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(14px);
+    background:rgba(10,13,18,.72);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .nav{display:flex;align-items:center;gap:14px;height:64px}
+  .mark{
+    width:30px;height:30px;border-radius:10px;
+    background:linear-gradient(145deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;
+    font-weight:800;font-size:10px;letter-spacing:.3px;color:#08121A;
+    box-shadow:0 6px 18px rgba(77,208,225,.35), inset 0 0 0 1px rgba(255,255,255,.35);
+  }
+  .wordmark{font-weight:700;letter-spacing:.4px}
+  .wordmark span{color:var(--muted-2);font-weight:600}
+  .nav .links{display:flex;gap:6px;margin-left:auto}
+  .nav .links a{
+    padding:7px 12px;border-radius:9px;color:var(--muted);font-size:13.5px;
+    transition:.18s;
+  }
+  .nav .links a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;border-radius:10px;font-weight:600;font-size:13.5px;
+    border:1px solid rgba(255,255,255,.10);
+    background:linear-gradient(145deg,var(--accent),var(--accent-2));
+    color:#07121A;box-shadow:0 8px 24px rgba(77,208,225,.28);
+    transition:transform .16s, box-shadow .16s;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(77,208,225,.38)}
+  .btn.ghost{
+    background:rgba(255,255,255,.04);color:var(--text);
+    border:1px solid var(--line);box-shadow:none;
+  }
+  .btn.ghost:hover{background:rgba(255,255,255,.07);box-shadow:none}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 40px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 12px;border-radius:999px;font-size:12px;
+    color:var(--accent);background:rgba(77,208,225,.09);
+    border:1px solid rgba(77,208,225,.22);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;margin:20px 0 12px;letter-spacing:-1px}
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--muted);max-width:600px;margin:0 auto 26px;font-size:16px}
+  .hero .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- Karten / Sektionen ---------- */
+  section{padding:34px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .sec-head h2{font-size:19px;margin:0;letter-spacing:-.2px}
+  .sec-head p{margin:4px 0 0;color:var(--muted-2);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .card{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.055);
+    border-radius:var(--radius);
+    padding:16px 16px 15px;
+    transition:transform .18s, background .18s, border-color .18s;
+  }
+  .card:hover{transform:translateY(-2px);background:var(--card-hover);border-color:rgba(77,208,225,.28)}
+  .card .ico{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:rgba(77,208,225,.10);border:1px solid rgba(77,208,225,.18);
+    margin-bottom:11px;font-size:14px;
+  }
+  .card h3{margin:0 0 5px;font-size:14.5px;letter-spacing:-.1px}
+  .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+  .card .tag{
+    display:inline-block;margin-top:10px;font-size:11.5px;color:var(--muted-2);
+    border:1px solid var(--line);border-radius:6px;padding:2px 7px;
+  }
+
+  /* Kanal-Liste */
+  .channels{background:var(--panel);border:1px solid rgba(255,255,255,.055);border-radius:var(--radius);overflow:hidden}
+  .chan{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.045)}
+  .chan:last-child{border-bottom:none}
+  .chan .hash{color:var(--muted-2);font-size:15px;width:14px;text-align:center}
+  .chan .name{font-weight:600;font-size:13.5px}
+  .chan .desc{color:var(--muted-2);font-size:12.5px;margin-left:auto;text-align:right}
+
+  /* Rollen */
+  .roles{display:flex;flex-wrap:wrap;gap:8px}
+  .role{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;
+    font-size:12.5px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  }
+  .role i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+  /* Regeln */
+  .rules{counter-reset:r;display:grid;gap:8px}
+  .rule{
+    display:flex;gap:12px;padding:12px 14px;border-radius:10px;
+    background:var(--card);border:1px solid rgba(255,255,255,.05);
+    font-size:13.5px;color:var(--muted);
+  }
+  .rule b{color:var(--text);font-weight:600}
+  .rule .n{
+    flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    background:rgba(77,208,225,.10);color:var(--accent);font-size:11.5px;font-weight:700;
+  }
+
+  /* Copy-Boxen */
+  .copygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .copy{
+    background:var(--card);border:1px solid rgba(255,255,255,.055);border-radius:var(--radius);
+    padding:14px;position:relative;
+  }
+  .copy h4{margin:0 0 8px;font-size:12.5px;color:var(--muted-2);font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+  .copy pre{
+    margin:0;white-space:pre-wrap;word-break:break-word;
+    font:12.5px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace;
+    color:var(--text);background:rgba(0,0,0,.25);border-radius:9px;padding:11px;
+    max-height:260px;overflow:auto;
+  }
+  .copy button{
+    position:absolute;top:10px;right:10px;
+    font:600 11.5px "Inter",sans-serif;color:var(--accent);
+    background:rgba(77,208,225,.10);border:1px solid rgba(77,208,225,.25);
+    border-radius:7px;padding:4px 9px;cursor:pointer;transition:.15s;
+  }
+  .copy button:hover{background:rgba(77,208,225,.18)}
+
+  footer{
+    margin-top:26px;padding:26px 0 40px;border-top:1px solid rgba(255,255,255,.06);
+    color:var(--muted-2);font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+  }
+  footer .sp{margin-left:auto}
+  @media(max-width:640px){
+    .chan .desc{display:none}
+    .hero{padding:48px 0 24px}
+    .nav .links{display:none}
+  }
+
+/* ===== dashboard ===== */
+
+:root{--bg:#080b11;--card:#0f141d;--card2:#121926;--fg:#eaf2fa;--accent:#a8c6e8;--mut:#7d8b9c;--ok:#3ddc97;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#16233a 0%,var(--bg) 60%);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:26px;padding:16px 40px;max-width:1400px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px}
+.logo .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#5a7fb5);display:grid;place-items:center;color:#0a1018;font-size:10px;font-weight:900;letter-spacing:-.6px;box-shadow:0 0 0 1px #ffffff22,0 4px 14px #00000055}
+nav{display:flex;gap:22px;margin-left:40px;font-size:14px}
+nav a{color:var(--mut);text-decoration:none}nav a.on,nav a:hover{color:var(--fg)}
+.top{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.pill{background:var(--accent);color:#0a1018;padding:9px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:13px}
+.layout{max-width:1250px;margin:20px auto 80px;display:grid;grid-template-columns:250px 1fr;gap:26px;padding:0 24px}
+aside .grp{color:#5c6b7d;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;margin:18px 0 8px 12px}
+aside a{display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:10px;color:var(--mut);text-decoration:none;font-size:13.5px}
+aside a.on{background:#1a2740;color:var(--fg)}
+aside a:hover{background:#131c29}
+.user{margin-top:22px;background:#0e141d;border:1px solid #1b2534;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13px}
+.avatar{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#5a7fb5);display:grid;place-items:center;color:#0a1018;font-weight:800}
+.card{background:var(--card);border:1px solid #1a2432;border-radius:16px;padding:22px 24px;margin-bottom:18px}
+.card h2{font-size:17px;margin:0 0 16px}
+.dl{display:flex;align-items:center;gap:16px}
+.dlicon{width:44px;height:44px;border-radius:11px;background:#1a2433;display:grid;place-items:center;font-size:19px}
+.dl h3{margin:0;font-size:16px}
+.dl .meta{color:var(--mut);font-size:12.5px;margin-top:3px}
+.dl .btn{margin-left:auto;background:var(--accent);color:#0a1018;border:0;border-radius:10px;padding:12px 26px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;transition:transform .2s,filter .2s}
+.dl .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.dl .btn:disabled{opacity:.5;cursor:default;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}
+.card:nth-child(4){animation-delay:.15s}.card:nth-child(5){animation-delay:.2s}
+aside a{transition:background .2s,color .2s,transform .15s}
+aside a:hover{transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:var(--card2);border:1px solid #1a2432;border-radius:12px;padding:16px}
+.step .ico{width:34px;height:34px;border-radius:9px;background:#1a2433;display:grid;place-items:center;margin-bottom:10px;font-size:16px}
+.step b{display:block;margin-bottom:4px;font-size:14px}
+.step p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.55}
+.launchers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.launch{background:var(--card2);border:1px solid #1a2432;border-radius:12px;padding:18px 10px;text-align:center;font-size:13px}
+.launch .ic{font-size:26px;margin-bottom:8px}
+.launch span{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}
+.req{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:13px}
+.req div span{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.login{max-width:420px;margin:80px auto;background:var(--card);border:1px solid #1f2836;border-radius:16px;padding:28px}
+.login h1{font-size:22px;margin:0 0 4px;color:var(--accent)}
+.login p{color:var(--mut);font-size:13px;margin:0 0 6px}
+label{display:block;font-size:12px;color:var(--mut);margin:14px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #2b3445;background:#0b0f15;color:var(--fg);font-size:15px}
+.login button{width:100%;padding:12px;margin-top:14px;border-radius:9px;border:0;background:var(--accent);color:#0a1018;font-weight:700;font-size:15px;cursor:pointer}
+.msg{min-height:1.4em;margin-top:10px;font-size:13px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+.dev{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mut);margin-top:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{display:none}.steps,.launchers,.req{grid-template-columns:1fr 1fr}}
+
+/* ===== konto ===== */
+
+:root{--bg:#0e1117;--card:#161b24;--fg:#e6edf3;--accent:#4dd0e1;--mut:#8b98a8;--ok:#7ee787;--bad:#ff7b72}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);display:grid;place-items:center;min-height:100vh;padding:20px}
+.card{background:var(--card);padding:26px;border-radius:16px;width:min(440px,100%);border:1px solid #1f2836}
+h1{margin:0 0 4px;color:var(--accent);font-size:22px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 18px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 4px}
+input{width:100%;padding:10px 12px;border-radius:9px;border:1px solid #2b3445;background:#0b0f15;color:var(--fg);font-size:15px}
+button{width:100%;padding:11px;margin-top:12px;border-radius:9px;border:0;background:var(--accent);color:#04222a;font-weight:700;cursor:pointer}
+button.ghost{background:#1d2634;color:var(--fg);font-weight:500}
+.msg{min-height:1.4em;font-size:13px;margin-top:10px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+a{color:var(--accent)}
+
+/* ===== admin ===== */
+
+:root{--bg:#0e1117;--card:#161b24;--card2:#1b2230;--fg:#e6edf3;--accent:#4dd0e1;--mut:#8b98a8;--ok:#7ee787;--bad:#ff7b72}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg)}
+h1{color:var(--accent);margin:0 0 4px;font-size:24px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 18px}
+h2{margin:28px 0 10px;font-size:17px}
+input,button,select{padding:9px 11px;border-radius:8px;border:1px solid #2b3445;background:#0b0f15;color:var(--fg);font-size:14px}
+button{background:var(--accent);color:#04222a;font-weight:700;border:0;cursor:pointer}
+button.ghost{background:#1d2634;color:var(--fg);font-weight:500}
+button.warn{background:#ff7b72;color:#2a0606}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.stat{background:var(--card);border:1px solid #1f2836;border-radius:12px;padding:12px 16px;min-width:130px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{color:var(--mut);font-size:12px}
+.stat.live b{color:var(--ok)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #222a38;font-size:13.5px;white-space:nowrap}
+th{color:var(--mut);font-weight:600}
+tr.me td{background:#132029}
+.banned{color:var(--bad)}.online{color:var(--ok);font-weight:600}
+.off{color:var(--mut)}
+#err{color:var(--bad);margin-left:8px}
+.note{color:var(--mut);font-size:12.5px;margin-top:8px}
+.card{background:var(--card);border:1px solid #1f2836;border-radius:12px;padding:16px;margin-top:10px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+
+</style>
+</head>
+<body>
+<nav id="pagenav"><a href="#index" data-page="index">Start</a><a href="#modules" data-page="modules">Module</a><a href="#zugang" data-page="zugang">Zugang</a><a href="#discord" data-page="discord">Discord</a><a href="#dashboard" data-page="dashboard">Dashboard</a><a href="#konto" data-page="konto">Konto</a><a href="#admin" data-page="admin">Admin</a></nav>
+<!-- ==== Seite index ==== -->
+<meta name="description" content="1515client: 27 Module, Crystal-PvP, CustomSky, Slots und HUD für Minecraft 1.21.11 mit Fabric. Zugang über die Website oder per Discord-DM an fynn1515.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1515client – Fabric-Client für Minecraft 1.21.11">
+<meta property="og:description" content="1515client: 27 Module, Crystal-PvP, CustomSky, Slots und HUD für Minecraft 1.21.11 mit Fabric. Zugang über die Website oder per Discord-DM an fynn1515.">
+<meta property="og:url" content="https://1515client.de/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://1515client.de/">
+<div class="page" id="page-index">
+
+<header>
+  <div class="logo"><div class="mark">1515</div>1515client</div>
+  <nav><a class="on" href="/">Home</a><a href="/modules">Module</a><a href="/dashboard">Downloads</a></nav>
+  <div class="top"><a class="pill" href="/dashboard">Dashboard</a></div>
+</header>
+
+<section class="hero">
+  <div class="halo"></div>
+  <div>
+    <h1>Der <em>stärkste</em><br>Client</h1>
+    <p>27 Module. Crystal-PvP. CustomSky. Gebaut für Minecraft 1.21.11 · von fynn1515.</p>
+    <div class="btns">
+      <a href="/zugang" style="background:var(--accent);color:#0a1018;font-weight:700">Jetzt holen</a>
+      <button class="ghost" id="openLogin">Anmelden</button>
+      <button class="ghost" id="openDiscord">Discord</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <button class="x" id="closeLogin">×</button>
+    <h1 class="cardtitle">1515client</h1>
+    <p class="sub">Anmelden – ein Zugang, ein Gerät</p>
+    <label for="u">Benutzername</label>
+    <input id="u" autocomplete="username" placeholder="dein Name">
+    <label for="p">Passwort</label>
+    <input id="p" type="password" autocomplete="current-password" placeholder="••••••••">
+    <button id="b">Anmelden</button>
+    <button class="discord" id="dc">Zugang anfragen (Discord)</button>
+    <div id="msg" class="msg"></div>
+    <div class="hint">Noch keinen Zugang? Schreib <b style="color:var(--fg)">fynn1515</b> auf Discord.
+      Ein Zugang kann immer nur von <b style="color:var(--fg)">einer Person</b> gleichzeitig genutzt werden.</div>
+  </div>
+</div>
+
+
+</div>
+<!-- ==== Seite modules ==== -->
+<meta name="description" content="Alle 27 Module des 1515client: Combat, Movement, Render, World, Player und Misc – KillAura, CrystalAura, Flight, ESP, ChunkFinder, Nuker und mehr.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1515client – Alle Module im Überblick">
+<meta property="og:description" content="Alle 27 Module des 1515client: Combat, Movement, Render, World, Player und Misc – KillAura, CrystalAura, Flight, ESP, ChunkFinder, Nuker und mehr.">
+<meta property="og:url" content="https://1515client.de/modules">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://1515client.de/modules">
+<div class="page" id="page-modules">
+
+<header>
+  <div class="logo"><div class="mark">1515</div>1515client</div>
+  <nav><a href="/">Home</a><a class="on" href="/modules">Module</a><a href="/dashboard">Downloads</a></nav>
+  <div class="top"><a class="pill" href="/dashboard">Dashboard</a></div>
+</header>
+
+<div class="wrap">
+  <h1>Alle Module</h1>
+  <p class="sub">Vollständige Liste mit Risiko-Einschätzung.</p>
+  <div class="badges">
+    <div class="badge"><span class="dot" style="background:var(--accent)"></span><span id="n-total">0</span> Module</div>
+    <div class="badge"><span class="dot" style="background:var(--ok)"></span>Fabric 1.21.11</div>
+    <div class="badge"><span class="dot" style="background:var(--accent)"></span>1515client</div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="cats"></div>
+</div>
+<div class="note">
+  Alle Module lassen sich im Spiel mit <b>Rechts-Shift</b> ein- und ausschalten und einzeln einstellen.
+  Der Zugang zum Client läuft über <a href="/zugang" style="color:var(--accent)">fynn1515 auf Discord</a>.
+</div>
+
+
+
+</div>
+<!-- ==== Seite zugang ==== -->
+<meta name="description" content="So bekommst du Zugang zum 1515client: über die Website oder per Discord-DM an fynn1515. Kein freier Download, ein Zugang = eine Person.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1515client – Zugang anfragen">
+<meta property="og:description" content="So bekommst du Zugang zum 1515client: über die Website oder per Discord-DM an fynn1515. Kein freier Download, ein Zugang = eine Person.">
+<meta property="og:url" content="https://1515client.de/zugang">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://1515client.de/zugang">
+<div class="page" id="page-zugang">
+
+<header>
+  <div class="logo"><div class="mark">1515</div>1515client</div>
+  <nav><a href="/">Home</a><a href="/modules">Module</a><a class="on" href="/zugang">Zugang</a><a href="/dashboard">Dashboard</a></nav>
+  <div class="top"><a class="pill" href="/dashboard">Dashboard</a></div>
+</header>
+
+<div class="wrap">
+  <h1 class="anim">Zugang <em>anfragen</em></h1>
+  <p class="sub anim" style="animation-delay:.06s">1515client gibt es nicht frei zum Download – jeder Zugang wird einzeln von fynn1515 freigegeben.</p>
+
+  <div class="card anim" id="loginCard" style="animation-delay:.09s">
+    <h2 style="margin:0 0 4px;font-size:17px">Du hast schon einen Zugang?</h2>
+    <p style="margin:0 0 14px;color:var(--mut);font-size:13px">Hier anmelden – danach geht es direkt ins Dashboard.</p>
+    <div class="formgrid">
+      <div><label for="u">Benutzername</label><input id="u" autocomplete="username" placeholder="dein Name"></div>
+      <div><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    </div>
+    <button class="btn primary" id="loginBtn" style="margin-top:14px">Anmelden</button>
+    <div id="lmsg" class="lmsg"></div>
+  </div>
+
+  <div class="card anim" style="animation-delay:.15s">
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><b>Discord öffnen und fynn1515 anschreiben</b>
+        <p>Schick eine DM an <b style="color:var(--fg)">fynn1515</b> – am besten gleich mit deinem Wunschnamen für den Zugang.</p></div></div>
+      <div class="step"><div class="num">2</div><div><b>Zugang bekommen</b>
+        <p>fynn1515 legt deinen Account an und schickt dir Benutzername + Passwort.</p></div></div>
+      <div class="step"><div class="num">3</div><div><b>Hier anmelden und herunterladen</b>
+        <p>Danach loggst du dich auf der Webseite ein – im Dashboard findest du dann den Download und alle Infos.</p></div></div>
+    </div>
+
+    <div class="dcname">
+      <span style="color:var(--mut);font-size:12.5px">Discord-Name</span>
+      <code>fynn1515</code>
+      <button class="copy" id="copy">Kopieren</button>
+    </div>
+
+    <div class="btns">
+      <a class="btn primary" id="dm" href="https://discord.com/users/fynn1515" target="_blank" rel="noopener">DM auf Discord schreiben</a>
+      <a class="btn ghost" href="/">Zurück zur Startseite</a>
+    </div>
+  </div>
+
+  <div class="card anim" style="animation-delay:.18s">
+    <div class="warnbar">⚠ Ein Zugang kann immer nur von einer Person / einem Gerät gleichzeitig genutzt werden.</div>
+    <p class="note">Du hast schon einen Zugang? Dann geht es direkt zum <a href="/dashboard" style="color:var(--accent)">Dashboard</a> und dort zum Download.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast">Name kopiert – jetzt bei Discord einfügen</div>
+
+
+</div>
+<!-- ==== Seite discord ==== -->
+<meta name="description" content="Der 1515client-Discord: Updates, Support, Modul-Vorstellung und Zugang. Ruhig, aufgeräumt, ohne Spam.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1515client – Discord">
+<meta property="og:description" content="Der 1515client-Discord: Updates, Support, Modul-Vorstellung und Zugang. Ruhig, aufgeräumt, ohne Spam.">
+<meta property="og:url" content="https://1515client.de/discord">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://1515client.de/discord">
+<div class="page" id="page-discord">
+
+
+<header>
+  <div class="wrap nav">
+    <div class="mark">1515</div>
+    <div class="wordmark">1515<span>CLIENT</span></div>
+    <nav class="links">
+      <a href="#module">Module</a>
+      <a href="#zugang">Zugang</a>
+      <a href="#aufbau">Aufbau</a>
+      <a href="#kanaele">Kanäle</a>
+      <a href="#rollen">Rollen</a>
+      <a href="#regeln">Regeln</a>
+      <a href="#texte">Vorlagen</a>
+    </nav>
+    <a class="btn" href="#join">Beitreten</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="badge"><span class="dot"></span> Offizielle Community</div>
+    <h1>Der <em>1515client</em><br>Discord</h1>
+    <p class="sub">
+      Updates, Support und Zugang an einem Ort – ruhig, aufgeräumt und ohne Spam.
+      Genau wie die Website: klare Linien, wenige Farben, alles dort wo man es erwartet.
+    </p>
+    <div class="row">
+      <a class="btn" href="#join">Server beitreten</a>
+      <a class="btn ghost" href="#aufbau">Aufbau ansehen</a>
+    </div>
+  </section>
+
+  <!-- Module -->
+  <section id="module">
+    <div class="sec-head">
+      <div>
+        <h2>Was der Client kann</h2>
+        <p>27 Module in 6 Kategorien – so wird es auf dem Server vorgestellt.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">⚔</div>
+        <h3>Combat</h3>
+        <p>KillAura · CrystalAura · Surround · AutoTrap · AutoTotem<br>
+        Kristall-PvP mit Auto-Place, Trap-Erkennung und Totem-Handling.</p>
+      </div>
+      <div class="card">
+        <div class="ico">➤</div>
+        <h3>Movement</h3>
+        <p>Sprint · Speed · Flight · BoatFly · NoFall · Velocity · Scaffold<br>
+        Schneller unterwegs, kein Fallschaden, kein Knockback.</p>
+      </div>
+      <div class="card">
+        <div class="ico">◉</div>
+        <h3>Render</h3>
+        <p>Fullbright · EntityESP · BlockESP · StorageESP · Tracer · NoRender · CustomSky<br>
+        Spieler, Blöcke und Kisten durch Wände sehen, eigener Himmel.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⛏</div>
+        <h3>World</h3>
+        <p>XRay · ChunkFinder · Nuker<br>
+        Erze finden, Chunks scannen, Bereiche in Sekunden leeren.</p>
+      </div>
+      <div class="card">
+        <div class="ico">☰</div>
+        <h3>Player</h3>
+        <p>AutoTool · AutoEat · Obsec<br>
+        Bestes Werkzeug automatisch, Essen bei Hunger, Minecraft-Obsec.</p>
+      </div>
+      <div class="card">
+        <div class="ico">✦</div>
+        <h3>Misc</h3>
+        <p>HUD · Timer · Discord<br>
+        Modul-Liste, Spotify-Anzeige, Game-Speed und Discord-Verknüpfung.</p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="card">
+        <div class="ico">▣</div>
+        <h3>Menü &amp; Bedienung</h3>
+        <p>Rechts-Shift öffnet das Menü · Ctrl+L Login · Ende zum Abmelden.<br>
+        Tastenbelegung pro Modul, 5 Slots mit Start-Slot beim Anmelden.</p>
+      </div>
+      <div class="card">
+        <div class="ico">↧</div>
+        <h3>Anforderungen</h3>
+        <p>Minecraft 1.21.11 · Fabric Loader 0.18.4 · Java 21+<br>
+        Ein Zugang = eine Person, Login im Spiel oder im Dashboard.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚑</div>
+        <h3>Hinweis</h3>
+        <p>ESP, X-Ray, KillAura und Flight sind auf öffentlichen Servern verboten – Nutzung auf eigene Gefahr.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zugang -->
+  <section id="zugang">
+    <div class="sec-head">
+      <div>
+        <h2>Wie du den Client bekommst</h2>
+        <p>Kein freier Download – zwei Wege, beide über fynn1515.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">⌂</div>
+        <h3>1 · Über die Website</h3>
+        <p>Auf der Seite „Jetzt holen“ klicken, Zugang anfragen, dann im Dashboard anmelden und die aktuelle Version herunterladen.</p>
+        <span class="tag">1515client.local/zugang</span>
+      </div>
+      <div class="card">
+        <div class="ico">✉</div>
+        <h3>2 · Per Discord-DM</h3>
+        <p>Schreib fynn1515 direkt eine DM mit deinem Minecraft-Namen. Antwort meist am selben Tag.</p>
+        <span class="tag">DM an fynn1515</span>
+      </div>
+      <div class="card">
+        <div class="ico">↻</div>
+        <h3>Updates</h3>
+        <p>Jede neue Version wird in <b>#updates</b> angekündigt und in <b>#changelog</b> vollständig dokumentiert.</p>
+        <span class="tag">#updates · #changelog</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aufbau -->
+  <section id="aufbau">
+    <div class="sec-head">
+      <div>
+        <h2>Aufbau</h2>
+        <p>So ist der Server gegliedert – fünf Bereiche, sonst nichts.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">◈</div>
+        <h3>Start</h3>
+        <p>Willkommen, Regeln, Ankündigungen. Der erste Blick nach dem Beitritt.</p>
+        <span class="tag">schreibgeschützt</span>
+      </div>
+      <div class="card">
+        <div class="ico">⌁</div>
+        <h3>Community</h3>
+        <p>Chat, Vorstellungen, Media und Vorschläge für neue Module.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚙</div>
+        <h3>1515client</h3>
+        <p>Updates, Changelog, Module-Liste und Bug-Reports.</p>
+      </div>
+      <div class="card">
+        <div class="ico">✦</div>
+        <h3>Zugang</h3>
+        <p>Support-Tickets und Zugang per DM an fynn1515 – kein freier Download.</p>
+        <span class="tag">nur Team</span>
+      </div>
+      <div class="card">
+        <div class="ico">◆</div>
+        <h3>Team</h3>
+        <p>Interner Bereich für Moderation, Logs und Planung.</p>
+        <span class="tag">privat</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kanäle -->
+  <section id="kanaele">
+    <div class="sec-head">
+      <div>
+        <h2>Kanäle</h2>
+        <p>15 Kanäle in 5 Kategorien – exakt so anlegen.</p>
+      </div>
+    </div>
+    <div class="channels">
+      <div class="chan"><span class="hash">#</span><span class="name">willkommen</span><span class="desc">Kurze Vorstellung des Clients</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">regeln</span><span class="desc">Hausordnung</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">ankündigungen</span><span class="desc">Neue Versionen, Wartungen</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">chat</span><span class="desc">Allgemeiner Austausch</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">vorstellungen</span><span class="desc">Neu hier? Kurz Hallo sagen</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">media</span><span class="desc">Clips, Screenshots, Configs</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">vorschläge</span><span class="desc">Ideen für Module und UI</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">updates</span><span class="desc">Version, Datum, Änderungen</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">changelog</span><span class="desc">Vollständige Versionshistorie</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">module</span><span class="desc">Alle 28 Module mit Tastenbelegung</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">bug-reports</span><span class="desc">Fehler mit Log und Screenshot</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">support</span><span class="desc">Hilfe bei Login und Setup</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">zugang</span><span class="desc">Anfragen – nur per DM an fynn1515</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">team-chat</span><span class="desc">Intern</span></div>
+      <div class="chan"><span class="hash">#</span><span class="name">team-logs</span><span class="desc">Moderation, Zugänge</span></div>
+    </div>
+  </section>
+
+  <!-- Rollen -->
+  <section id="rollen">
+    <div class="sec-head">
+      <div>
+        <h2>Rollen</h2>
+        <p>Vier Rollen, nach Wichtigkeit sortiert.</p>
+      </div>
+    </div>
+    <div class="roles">
+      <span class="role"><i style="background:#4DD0E1"></i> Owner – fynn1515</span>
+      <span class="role"><i style="background:#5A7FB5"></i> Team</span>
+      <span class="role"><i style="background:#7EE787"></i> Member</span>
+      <span class="role"><i style="background:#5E6B7C"></i> Neu</span>
+    </div>
+  </section>
+
+  <!-- Regeln -->
+  <section id="regeln">
+    <div class="sec-head">
+      <div>
+        <h2>Regeln</h2>
+        <p>Kurz gehalten – dafür gilt jede davon.</p>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule"><span class="n">1</span><span><b>Kein Weiterverkauf.</b> Zugänge, Dateien und Configs bleiben bei dir.</span></div>
+      <div class="rule"><span class="n">2</span><span><b>Kein Account-Sharing.</b> Ein Zugang = eine Person.</span></div>
+      <div class="rule"><span class="n">3</span><span><b>Kein Spam.</b> Werbung, Invites und Massen-DMs sind raus.</span></div>
+      <div class="rule"><span class="n">4</span><span><b>Respekt.</b> Keine Beleidigungen, kein Drama, keine Politik.</span></div>
+      <div class="rule"><span class="n">5</span><span><b>Support öffentlich.</b> Fragen in <b>#support</b>, nicht per DM ans Team.</span></div>
+      <div class="rule"><span class="n">6</span><span><b>Zugang nur über fynn1515.</b> Anfragen in <b>#zugang</b> oder per DM.</span></div>
+      <div class="rule"><span class="n">7</span><span><b>Keine Cheats an Dritte.</b> Screenshots vom Client bleiben im Server.</span></div>
+    </div>
+  </section>
+
+  <!-- Vorlagen -->
+  <section id="texte">
+    <div class="sec-head">
+      <div>
+        <h2>Vorlagen</h2>
+        <p>Texte zum Einfügen – passen farblich und im Ton zur Website.</p>
+      </div>
+    </div>
+    <div class="copygrid">
+
+      <div class="copy">
+        <h4>#willkommen</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**1515client**
+
+Modernes Fabric-Client-Menü für Minecraft 1.21.11 – klare Linien,
+wenige Farben, alles dort wo man es erwartet.
+
+› 28 Module: ESP, Fly, Crystal-PvP, ChunkFinder, Nuker, Obsec
+› Slots: 5 Profile speichern, Start-Slot lädt beim Anmelden
+› Ein Zugang = eine Person
+
+**Zugang** bekommst du per DM an &lt;@fynn1515&gt;.
+Kein freier Download.</pre>
+      </div>
+
+      <div class="copy">
+        <h4>#regeln</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**Regeln**
+
+1. Kein Weiterverkauf von Zugängen, Dateien oder Configs.
+2. Kein Account-Sharing – ein Zugang = eine Person.
+3. Kein Spam, keine Werbung, keine Invites.
+4. Respekt: keine Beleidigungen, kein Drama.
+5. Fragen in #support, nicht per DM ans Team.
+6. Zugang nur über fynn1515 (#zugang oder DM).
+7. Screenshots und Clips bleiben im Server.
+
+Verstoß = Timeout, bei Wiederholung Ban.</pre>
+      </div>
+
+      <div class="copy">
+        <h4>#updates (Beispiel)</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**Version 2.0.0** · Fabric 1.21.11
+
+Neu
+› Menü in Grau, leicht durchsichtig
+› Reiter „Slots“ mit 5 Profilen + Start-Slot
+› Spotify-Anzeige unten rechts
+› Tastenbelegung pro Modul
+
+Behoben
+› Checkerboard im Menü (Texturen ersetzt)
+› Klick auf die Reiter traf daneben
+
+Download im Dashboard: https://1515client.local</pre>
+      </div>
+
+      <div class="copy">
+        <h4>#zugang</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**Zugang anfragen**
+
+Es gibt keinen freien Download.
+Schreib fynn1515 eine DM mit:
+
+› deinem Minecraft-Namen
+› dem Grund (z. B. PvP, Config-Bau)
+
+Antwort kommt meist am selben Tag.
+Ein Zugang gilt für eine Person – nicht zum Teilen.</pre>
+      </div>
+
+      <div class="copy">
+        <h4>#module</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**Module (28)**
+
+Combat   KillAura · CrystalAura · Surround · AutoTrap · AutoTotem
+Movement Sprint · Speed · Flight · BoatFly · NoFall · Velocity · Scaffold
+Render   Fullbright · EntityESP · BlockESP · StorageESP · Tracer ·
+         NoRender · CustomSky · XRay · HUD
+World    ChunkFinder · Nuker · AutoTool · AutoEat
+Misc     Obsec · Timer · Discord
+
+Menü: Rechts-Shift · Login: Ctrl+L · Logout: Ende</pre>
+      </div>
+
+      <div class="copy">
+        <h4>#bug-reports</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>**Bug melden**
+
+› Version: (z. B. 2.0.0)
+› Fabric Loader: (z. B. 0.18.4)
+› Was passiert:
+› Was sollte passieren:
+› Screenshot / Log:
+› Schon neu gestartet? ja / nein</pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section id="join">
+    <div class="sec-head">
+      <div>
+        <h2>Beitreten</h2>
+        <p>Invite eintragen, sobald der Server existiert.</p>
+      </div>
+    </div>
+    <div class="copygrid">
+      <div class="copy">
+        <h4>Invite-Link</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>https://discord.gg/DEIN-INVITE</pre>
+      </div>
+      <div class="copy">
+        <h4>Server-Symbol</h4>
+        <button onclick="cp(this)">Kopieren</button>
+        <pre>Datei: 1515-discord-icon.png (512 × 512)
+Verlauf: #4DD0E1 → #5A7FB5, Schriftzug „1515“ dunkel.</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="mark" style="width:22px;height:22px;border-radius:7px;font-size:8px">1515</div>
+    <span>1515client · Community-Plan</span>
+    <span class="sp">Discord · 1.21.11 · Fabric</span>
+  </footer>
+
+</div>
+
+
+
+</div>
+<!-- ==== Seite dashboard ==== -->
+<meta name="description" content="Dein 1515client-Dashboard: aktuelle Version herunterladen, Launcher-Infos und Konto verwalten.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1515client – Dashboard">
+<meta property="og:description" content="Dein 1515client-Dashboard: aktuelle Version herunterladen, Launcher-Infos und Konto verwalten.">
+<meta property="og:url" content="https://1515client.de/dashboard">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://1515client.de/dashboard">
+<div class="page" id="page-dashboard">
+
+<header>
+  <div class="logo"><div class="mark">1515</div>1515client</div>
+  <nav><a href="/">Home</a><a href="/modules">Module</a><a class="on" href="/dashboard">Downloads</a></nav>
+  <div class="top"><span id="who"></span><button class="pill" id="logoutTop" style="border:0;cursor:pointer">Abmelden</button></div>
+</header>
+
+<div class="layout" id="dash">
+  <aside>
+    <div class="grp">Client</div>
+    <a class="on" href="#download">⬇ Downloads</a>
+    <a href="/modules">▤ Module</a>
+    <a href="/konto">🔑 Passwort ändern</a>
+    <div class="grp">Community</div>
+    <a href="#" id="discordLink">💬 Discord</a>
+    <a href="/modules">💡 Was kann der Client</a>
+    <div class="grp">Konto</div>
+    <a href="#" id="logout">↩ Abmelden</a>
+    <div class="user">
+      <div class="avatar" id="av">F</div>
+      <div><div id="uname">–</div><div class="dev"><span class="dot"></span>1515client</div></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="card" id="download">
+      <div class="dl">
+        <div class="dlicon">⬇</div>
+        <div>
+          <h3>1515client – Aktuell</h3>
+          <div class="meta">Version <span id="ver">…</span> · .jar · <span id="size"></span></div>
+          <div class="meta">Zuletzt aktualisiert: <span id="updated">…</span></div>
+        </div>
+        <button class="btn" id="dlBtn">Download</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Quick Start</h2>
+      <div class="steps">
+        <div class="step"><div class="ico">⬇</div><b>Download</b><p>Lade die aktuelle .jar oben herunter.</p></div>
+        <div class="step"><div class="ico">📁</div><b>Installieren</b><p>Lege die Datei in <code>.minecraft/mods</code> (1.21.11).</p></div>
+        <div class="step"><div class="ico">🎮</div><b>Spielen</b><p>Mit Fabric starten und <b>Rechts-Shift</b> drücken.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kompatible Launcher</h2>
+      <div class="launchers">
+        <div class="launch"><div class="ic">🟩</div>Minecraft<span>Offiziell</span></div>
+        <div class="launch"><div class="ic">🟢</div>Modrinth<span>Kompatibel</span></div>
+        <div class="launch"><div class="ic">🟠</div>Dawn<span>Kompatibel</span></div>
+        <div class="launch"><div class="ic">🔷</div>Prism<span>Kompatibel</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Systemanforderungen</h2>
+      <div class="req">
+        <div><span>Version</span>1.21.11</div>
+        <div><span>Mod Loader</span>Fabric</div>
+        <div><span>Benötigt</span>Fabric API</div>
+        <div><span>Systeme</span>Windows, macOS, Linux</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Dein Zugang</h2>
+      <p style="color:var(--mut);font-size:13px;margin:0">
+        Ein Zugang kann immer nur von <b style="color:var(--fg)">einer Person gleichzeitig</b> benutzt werden.
+        Meldest du dich auf einem zweiten Gerät an, wird die erste Sitzung beendet.
+      </p>
+    </div>
+  </main>
+</div>
+
+
+
+</div>
+<!-- ==== Seite konto ==== -->
+<meta name="description" content="Passwort ändern und Konto-Einstellungen für deinen 1515client-Zugang.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1515client – Mein Konto">
+<meta property="og:description" content="Passwort ändern und Konto-Einstellungen für deinen 1515client-Zugang.">
+<meta property="og:url" content="https://1515client.de/konto">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://1515client.de/konto">
+<div class="page" id="page-konto">
+<div class="card">
+<h1>Mein Konto</h1>
+<p class="sub">Angemeldet als <b id="who">–</b></p>
+
+<label for="np">Neues Passwort (min. 6 Zeichen)</label>
+<input id="np" type="password" placeholder="••••••••">
+<button id="b">Passwort ändern</button>
+<div id="msg" class="msg"></div>
+
+<button class="ghost" id="out">Abmelden</button>
+<div id="adminLink" hidden style="margin-top:14px"><a href="/admin">→ Admin-Bereich (wer ist online, Zugänge)</a></div>
+</div>
+
+</div>
+<!-- ==== Seite admin ==== -->
+<meta name="description" content="Admin-Panel des 1515client: wer online ist, wie lange und was gerade gespielt wird.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1515client – Admin">
+<meta property="og:description" content="Admin-Panel des 1515client: wer online ist, wie lange und was gerade gespielt wird.">
+<meta property="og:url" content="https://1515client.de/admin">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://1515client.de/admin">
+<div class="page" id="page-admin">
+
+<h1>1515client – Admin</h1>
+<p class="sub">Nur für fynn1515 · live alle 5 Sekunden aktualisiert</p>
+
+<div id="login" class="row">
+  <input id="u" placeholder="Admin-Name" autocomplete="username">
+  <input id="p" type="password" placeholder="Passwort" autocomplete="current-password">
+  <button id="b">Anmelden</button><span id="err"></span>
+</div>
+
+<div id="dash" hidden>
+  <div class="stats">
+    <div class="stat live"><b id="onlineCount">0</b><span>gerade online</span></div>
+    <div class="stat"><b id="userCount">0</b><span>Zugänge insgesamt</span></div>
+    <div class="stat"><b id="bannedCount">0</b><span>gesperrt</span></div>
+  </div>
+
+  <h2>Gerade online</h2>
+  <div class="wrap"><table id="onlineTable"></table></div>
+
+  <h2>Zugang erstellen / aktivieren</h2>
+  <div class="card">
+    <div class="row">
+      <input id="nu" placeholder="Benutzername (z. B. konto1)" maxlength="16">
+      <input id="np" placeholder="Passwort (z. B. 2)" maxlength="100">
+      <button id="bNew">Zugang erstellen</button>
+    </div>
+    <div id="newMsg" class="note"></div>
+    <div class="note">Name 3–16 Zeichen (a–z, 0–9, _). Das Passwort darf kurz sein – es zählt nur, dass die Person es kennt.</div>
+  </div>
+
+  <h2>Alle Zugänge</h2>
+  <div class="wrap"><table id="users"></table></div>
+
+  <h2>Letzte Anmeldungen</h2>
+  <div class="wrap"><table id="logins"></table></div>
+
+  <p class="note"><button class="ghost" id="out">Abmelden</button></p>
+</div>
+
+
+</div>
+<script>
+(function(){
+  var pages = ["index","modules","zugang","discord","dashboard","konto","admin"];
+  function show(n){
+    if (pages.indexOf(n) < 0) n = 'index';
+    pages.forEach(function(p){
+      document.getElementById('page-' + p).classList.toggle('on', p === n);
+      document.querySelector('#pagenav a[data-page="' + p + '"]').classList.toggle('on', p === n);
+    });
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('#pagenav a').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); location.hash = a.dataset.page; });
+  });
+  window.addEventListener('hashchange', function(){ show(location.hash.replace('#','')); });
+  show(location.hash.replace('#','') || 'index');
+})();
+</script>
+<script>
+/* index */
+
+const $ = id => document.getElementById(id);
+const msg = (t, ok) => { $('msg').textContent = t; $('msg').className = 'msg ' + (ok ? 'ok' : 'bad'); };
+
+// Discord: Namen kopieren, Discord-Profil oeffnen, DM an novaFynn1515
+const DISCORD_USER = 'fynn1515';
+$('dc').onclick = async () => {
+  try { await navigator.clipboard.writeText(DISCORD_USER); } catch {}
+  msg('Name „' + DISCORD_USER + '“ kopiert. Such ihn auf Discord und schreib ihm eine DM.', true);
+  window.open('https://discord.com/users/' + encodeURIComponent(DISCORD_USER), '_blank');
+  setTimeout(() => { location.href = 'discord://-/users/' + encodeURIComponent(DISCORD_USER); }, 800);
+};
+
+const modal = $('modal');
+$('openLogin').onclick = () => { location.href = '/zugang'; };
+$('openDiscord').onclick = () => $('dc').click();
+$('closeLogin').onclick = () => modal.classList.remove('on');
+const _unused = 0;
+
+$('b').onclick = async () => {
+  $('b').disabled = true;
+  try {
+    const r = await fetch('/api/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: $('u').value.trim(), password: $('p').value, mcName: '' })
+    });
+    let j = {}; try { j = await r.json(); } catch {}
+    if (r.ok) {
+      localStorage.setItem('t', j.token);
+      localStorage.setItem('name', j.user);
+      msg('Angemeldet. Im Spiel funktioniert der Login mit denselben Daten.', true);
+      setTimeout(() => { location.href = '/dashboard'; }, 700);
+    } else {
+      msg(j.error || 'Falscher Benutzername oder Passwort.', false);
+    }
+  } catch {
+    msg('Server nicht erreichbar.', false);
+  }
+  $('b').disabled = false;
+};
+
+</script>
+<script>
+/* modules */
+
+let MODS = {}, cats = [], filter = "Alle";
+const tabs = document.getElementById('tabs');
+async function boot() {
+  // Liste kommt live vom Server (modules.json) - gleiche Quelle wie der Client
+  try {
+    const j = await (await fetch('/api/modules')).json();
+    j.categories.forEach(c => { MODS[c.name] = c.modules; });
+    cats = j.categories.map(c => c.name);
+  } catch {
+    cats = ['Combat','Movement','Render','World','Player','Misc'];
+    MODS = { Combat:['KillAura','CrystalAura','Surround','AutoTrap','AutoTotem'],
+             Movement:['Sprint','Speed','Flight','BoatFly','NoFall','Velocity','Scaffold'],
+             Render:['Fullbright','EntityESP','BlockESP','StorageESP','Tracer','NoRender','CustomSky'],
+             World:['XRay','ChunkFinder','Nuker'], Player:['AutoTool','AutoEat','Obsec'],
+             Misc:['HUD','Timer','Discord'] };
+  }
+  buildTabs(); draw();
+}
+function buildTabs() {
+  tabs.innerHTML = '';
+  ["Alle", ...cats].forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (c === 'Alle' ? ' on' : '');
+    b.textContent = c === 'Alle' ? 'Alle Module' : c;
+    b.onclick = () => { filter = c; [...tabs.children].forEach(x => x.classList.remove('on')); b.classList.add('on'); draw(); };
+    tabs.appendChild(b);
+  });
+}
+boot();
+function draw(){
+  const root = document.getElementById('cats'); root.innerHTML = '';
+  let total = 0, i = 0;
+  cats.forEach(c => {
+    const list = (MODS[c] || []).filter(() => filter === 'Alle' || filter === c);
+    if (!list.length) return;
+    const d = document.createElement('div'); d.className = 'cat';
+    d.style.animationDelay = (i++ * 0.06) + 's';
+    d.innerHTML = `<div class="cathead"><h2>${c}</h2><span>${list.length} Module</span></div>`;
+    const rows = document.createElement('div'); rows.className = 'rows';
+    list.forEach(name => {
+      total++;
+      const r = document.createElement('div'); r.className = 'row';
+      r.innerHTML = `<span>${name}</span><span class="sw"></span>`;
+      r.onclick = () => {
+        r.classList.toggle('on');
+        r.animate([{transform:'scale(1)'},{transform:'scale(.975)'},{transform:'scale(1)'}], {duration:180, easing:'ease-out'});
+      };
+      rows.appendChild(r);
+    });
+    d.appendChild(rows); root.appendChild(d);
+  });
+  document.getElementById('n-total').textContent = total;
+}
+
+</script>
+<script>
+/* zugang */
+
+// Login -> Cookie + Token setzen, dann ins Dashboard
+const lmsg = document.getElementById('lmsg');
+async function doLogin() {
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; lmsg.textContent = '';
+  try {
+    const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: document.getElementById('u').value.trim(),
+                             password: document.getElementById('p').value, mcName: '', web: true }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.token) {
+      localStorage.setItem('t', j.token); localStorage.setItem('name', j.user);
+      lmsg.style.color = 'var(--ok)'; lmsg.textContent = 'Angemeldet – weiter zum Dashboard …';
+      location.href = '/dashboard';
+    } else {
+      lmsg.style.color = '#ff6b6b';
+      lmsg.textContent = j.error || 'Falscher Benutzername oder Passwort.';
+    }
+  } catch {
+    lmsg.style.color = '#ff6b6b'; lmsg.textContent = 'Server nicht erreichbar.';
+  }
+  btn.disabled = false;
+}
+document.getElementById('loginBtn').onclick = doLogin;
+document.getElementById('p').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+if (new URLSearchParams(location.search).get('login') === '1') {
+  lmsg.style.color = 'var(--mut)';
+  lmsg.textContent = 'Bitte erst anmelden – dann kommst du ins Dashboard.';
+  setTimeout(() => document.getElementById('u').focus(), 300);
+}
+
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText('fynn1515'); } catch {}
+  const t = document.getElementById('toast');
+  t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1900);
+};
+// Discord-App oeffnen, wenn vorhanden
+document.getElementById('dm').addEventListener('click', () => {
+  setTimeout(() => { try { location.href = 'discord://-/users/1062929834455523328'; } catch {} }, 600);
+});
+
+</script>
+<script>
+/* discord */
+
+  function cp(btn){
+    const text = btn.parentElement.querySelector('pre').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const old = btn.textContent;
+      btn.textContent = 'Kopiert';
+      setTimeout(() => btn.textContent = old, 1200);
+    });
+  }
+
+</script>
+<script>
+/* dashboard */
+
+const $ = id => document.getElementById(id);
+const msg = (t, ok) => { $('msg').textContent = t; $('msg').className = 'msg ' + (ok ? 'ok' : 'bad'); };
+const tok = () => localStorage.getItem('t');
+
+async function loadVersion() {
+  try {
+    const j = await (await fetch('/api/version')).json();
+    $('ver').textContent = j.version;
+    $('size').textContent = j.size ? (j.size / 1024).toFixed(0) + ' KB' : '';
+    $('updated').textContent = j.updated ? new Date(j.updated).toLocaleDateString('de-DE') : '–';
+  } catch {}
+}
+
+function show(name) {
+  $('dash').hidden = false;
+  $('who').textContent = name;
+  $('uname').textContent = name;
+  $('av').textContent = (name || '?')[0].toUpperCase();
+}
+
+async function checkSession() {
+  if (!tok()) { location.href = '/zugang?login=1'; return; }
+  try {
+    const r = await fetch('/api/ping', { method: 'POST', headers: { Authorization: 'Bearer ' + tok() } });
+    if (!r.ok) throw new Error('invalid');
+    const j = await r.json();
+    show(localStorage.getItem('name') || j.user || 'angemeldet');
+  } catch {
+    localStorage.removeItem('t'); localStorage.removeItem('name');
+    location.href = '/zugang?login=1';
+  }
+}
+checkSession();
+
+$('dlBtn').onclick = async () => {
+  if (!tok()) { location.href = '/zugang?login=1'; return; }
+  const btn = $('dlBtn');
+  btn.disabled = true; btn.textContent = 'Lädt …';
+  try {
+    const r = await fetch('/download/client.jar', { headers: { Authorization: 'Bearer ' + tok() } });
+    if (!r.ok) throw new Error('nicht erlaubt');
+    const blob = await r.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '1515client-2.0.0.jar';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    btn.textContent = 'Download';
+  } catch {
+    btn.textContent = 'Bitte neu anmelden';
+  }
+  btn.disabled = false;
+};
+
+async function doLogout(e) {
+  if (e) e.preventDefault();
+  const t = tok();
+  if (t) {
+    try {
+      await fetch('/api/logout', { method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
+        body: JSON.stringify({ token: t }) });
+    } catch {}
+  }
+  localStorage.removeItem('t'); localStorage.removeItem('name');
+  location.href = '/zugang';
+}
+$('logout').onclick = doLogout;
+$('logoutTop').onclick = doLogout;
+$('discordLink').onclick = (e) => { e.preventDefault(); window.open('https://discord.com/users/fynn1515', '_blank'); };
+
+loadVersion();
+
+// Solange der Tab offen ist, bleibt die Sitzung aktiv (alle 15 s).
+// Tab zu -> kein Ping mehr -> Server gibt den Zugang nach 45 s wieder frei.
+let pingTimer = null;
+function startPing() {
+  if (pingTimer) clearInterval(pingTimer);
+  pingTimer = setInterval(async () => {
+    if (!tok()) return;
+    try {
+      const r = await fetch('/api/ping', { method: 'POST', headers: { Authorization: 'Bearer ' + tok() } });
+      if (r.status === 401) {
+        localStorage.removeItem('t'); localStorage.removeItem('name');
+        clearInterval(pingTimer);
+        location.href = '/zugang?login=1';
+      }
+    } catch {}
+  }, 15000);
+}
+startPing();
+
+// Beim Schliessen des Tabs sofort abmelden (Sitzung wird frei)
+function endWebSession() {
+  if (!tok()) return;
+  try {
+    navigator.sendBeacon('/api/logout', new Blob([JSON.stringify({ token: tok() })], { type: 'application/json' }));
+  } catch {
+    try { fetch('/api/logout', { method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok() },
+      body: JSON.stringify({ token: tok() }) }); } catch {}
+  }
+}
+window.addEventListener('pagehide', endWebSession);
+window.addEventListener('beforeunload', endWebSession);
+
+</script>
+<script>
+/* konto */
+
+const $ = id => document.getElementById(id);
+const token = localStorage.getItem('t');
+const name = localStorage.getItem('name');
+const msg = (t, ok) => { $('msg').textContent = t; $('msg').className = 'msg ' + (ok ? 'ok' : 'bad'); };
+if (!token) location.href = '/';
+$('who').textContent = name || '–';
+
+$('b').onclick = async () => {
+  const r = await fetch('/api/password', { method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+    body: JSON.stringify({ password: $('np').value }) });
+  let j = {}; try { j = await r.json(); } catch {}
+  msg(r.ok ? 'Passwort geändert.' : (j.error || 'Fehler'), r.ok);
+};
+
+// Admin? Dann Link zum Admin-Bereich anzeigen
+(async () => {
+  try {
+    const r = await fetch('/api/admin/data', { headers: { 'Authorization': 'Bearer ' + token } });
+    if (r.ok) $('adminLink').hidden = false;
+  } catch {}
+})();
+
+$('out').onclick = async () => {
+  try { await fetch('/api/logout', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token } }); } catch {}
+  localStorage.removeItem('t'); localStorage.removeItem('name');
+  location.href = '/';
+};
+
+</script>
+<script>
+/* admin */
+
+let token = sessionStorage.getItem('t');
+const $ = id => document.getElementById(id);
+const fmt = s => s ? new Date(s).toLocaleString('de-DE') : '–';
+const ago = s => {
+  if (!s) return '–';
+  const d = Math.max(0, Date.now() - new Date(s).getTime()) / 1000;
+  if (d < 60) return 'gerade eben';
+  if (d < 3600) return Math.floor(d / 60) + ' Min';
+  if (d < 86400) return Math.floor(d / 3600) + ' Std';
+  return Math.floor(d / 86400) + ' Tage';
+};
+function cell(tr, text, cls) { const td = document.createElement('td'); td.textContent = text ?? '–'; if (cls) td.className = cls; tr.appendChild(td); return td; }
+function head(t, cols) { t.replaceChildren(); const tr = t.insertRow(); cols.forEach(c => { const th = document.createElement('th'); th.textContent = c; tr.appendChild(th); }); }
+function leer(t, text, cols) { head(t, cols); const tr = t.insertRow(); const td = tr.insertCell(); td.colSpan = cols.length; td.textContent = text; td.className = 'off'; td.style.textAlign = 'center'; td.style.padding = '16px'; }
+function dauer(iso) {
+  if (!iso) return '–';
+  let s = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 1000));
+  const t = (n) => String(n).padStart(2, '0');
+  if (s < 60) return s + ' s';
+  if (s < 3600) return Math.floor(s / 60) + ' Min';
+  if (s < 86400) return Math.floor(s / 3600) + ' Std ' + t(Math.floor((s % 3600) / 60)) + ' Min';
+  return Math.floor(s / 86400) + ' T ' + t(Math.floor((s % 86400) / 3600)) + ' Std';
+}
+
+/** Was macht die Person gerade: Singleplayer, Multiplayer (Server) oder im Menue. */
+function aktivHtml(u) {
+  if (u.kind === 'web') return '<span class="off">im Dashboard (Web)</span>';
+  const v = u.clientVersion ? ' <span class="off">v' + esc(u.clientVersion) + '</span>' : '';
+  if (u.mode === 'multiplayer') {
+    const srv = u.server ? esc(u.server) : 'Server unbekannt';
+    return '<span class="online">Multiplayer</span> <b>' + srv + '</b>' + v;
+  }
+  if (u.mode === 'singleplayer') {
+    const w = u.world ? ' <b>' + esc(u.world) + '</b>' : '';
+    return '<span class="online">Singleplayer</span>' + w + v;
+  }
+  return '<span class="off">im Menue</span>' + v;
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+const auth = () => ({ 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' });
+
+async function api(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: auth(), body: JSON.stringify(body || {}) });
+  let j = {}; try { j = await r.json(); } catch {}
+  return { ok: r.ok, j };
+}
+
+async function load() {
+  const r = await fetch('/api/admin/data', { headers: auth() });
+  if (!r.ok) { sessionStorage.removeItem('t'); $('login').hidden = false; $('dash').hidden = true; return; }
+  const d = await r.json();
+  $('login').hidden = true; $('dash').hidden = false;
+  const on = d.users.filter(u => u.online);
+  $('onlineCount').textContent = on.length;
+  $('userCount').textContent = d.users.length;
+  $('bannedCount').textContent = d.users.filter(u => u.banned).length;
+
+  // --- gerade online ---
+  if (!on.length) leer($('onlineTable'), 'Gerade ist niemand mit seinem Zugang angemeldet.', ['Benutzer', 'Minecraft-Name', 'Online', 'Gerade', 'Seit', 'Zuletzt aktiv']);
+  else {
+    head($('onlineTable'), ['Benutzer', 'Minecraft-Name', 'Online', 'Gerade', 'Seit', 'Zuletzt aktiv']);
+    on.forEach(u => { const tr = $('onlineTable').insertRow();
+      cell(tr, u.name, 'online');
+      cell(tr, u.mcName);
+      cell(tr, dauer(u.since), 'online');
+      const td = cell(tr, '');
+      td.innerHTML = aktivHtml(u);
+      cell(tr, u.modeSince ? 'dort seit ' + dauer(u.modeSince) : '–');
+      cell(tr, ago(u.lastSeen));
+    });
+  }
+
+  // --- alle Zugänge ---
+  head($('users'), ['Benutzer', 'Minecraft-Name', 'Status', 'Registriert', 'Zuletzt aktiv', 'Logins', 'Aktionen']);
+  d.users.forEach(u => {
+    const tr = $('users').insertRow();
+    if (u.admin) tr.className = 'me';
+    cell(tr, u.name);
+    cell(tr, u.mcName);
+    const st = u.admin ? 'Admin' : u.online ? 'online' : u.banned ? 'gesperrt' : 'frei';
+    cell(tr, st, u.banned ? 'banned' : u.online ? 'online' : 'off');
+    cell(tr, fmt(u.created));
+    cell(tr, u.lastSeen ? ago(u.lastSeen) : '–');
+    cell(tr, u.loginCount);
+    const td = cell(tr, '');
+    if (!u.admin) {
+      const pw = document.createElement('button');
+      pw.textContent = 'Passwort setzen'; pw.className = 'ghost';
+      pw.onclick = async () => {
+        const neu = prompt('Neues Passwort für „' + u.name + '“ (mind. 1 Zeichen):', '');
+        if (neu === null) return;
+        const { ok, j } = await api('/api/admin/password', { username: u.name, password: neu });
+        alert(ok ? 'Passwort gesetzt. Der Zugang ist jetzt aktiv.' : (j.error || 'Fehler'));
+        load();
+      };
+      const ban = document.createElement('button');
+      ban.textContent = u.banned ? 'Entsperren' : 'Sperren';
+      ban.className = u.banned ? 'ghost' : 'warn';
+      ban.style.marginLeft = '6px';
+      ban.onclick = async () => { await api('/api/admin/ban', { username: u.name, banned: !u.banned }); load(); };
+      const del = document.createElement('button');
+      del.textContent = 'Löschen'; del.className = 'ghost'; del.style.marginLeft = '6px';
+      del.onclick = async () => { if (confirm('Zugang „' + u.name + '“ wirklich löschen?')) { await api('/api/admin/delete', { username: u.name }); load(); } };
+      td.append(pw, ban, del);
+    }
+  });
+
+  head($('logins'), ['Zeit', 'Benutzer', 'Minecraft-Name']);
+  d.logins.forEach(l => { const tr = $('logins').insertRow(); cell(tr, fmt(l.time)); cell(tr, l.user); cell(tr, l.mcName); });
+}
+
+$('b').onclick = async () => {
+  const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: $('u').value.trim(), password: $('p').value }) });
+  const j = await r.json();
+  if (r.ok) { token = j.token; sessionStorage.setItem('t', token); $('err').textContent = ''; load(); }
+  else $('err').textContent = j.error || 'Fehler';
+};
+
+$('bNew').onclick = async () => {
+  const name = $('nu').value.trim(), pw = $('np').value;
+  const { ok, j } = await api('/api/admin/user', { username: name, password: pw });
+  $('newMsg').textContent = ok ? 'Zugang „' + name + '“ erstellt und aktiv. Passwort: ' + pw : (j.error || 'Fehler');
+  $('newMsg').className = 'note ' + (ok ? 'ok' : 'bad');
+  if (ok) { $('nu').value = ''; $('np').value = ''; load(); }
+};
+
+$('out').onclick = () => { sessionStorage.removeItem('t'); token = null; location.reload(); };
+
+// Live: Zeiten laufen mit (jede Sekunde neu zeichnen), Daten alle 10 s nachladen
+let letzteDaten = null;
+const ladeAlt = load;
+load = async function () { await ladeAlt(); };
+setInterval(() => { if (token) ladeAlt(); }, 10000);
+
+if (token) load();
+setInterval(() => token && load(), 5000);
+
+</script>
+</body>
+</html>

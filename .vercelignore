@@ -1,0 +1,8 @@
+node/
+run/
+build/
+.gradle/
+gradle/
+src/
+*.bat
+*.jar

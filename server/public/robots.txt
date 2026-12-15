@@ -1,0 +1,9 @@
+# 1515client
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /konto
+Disallow: /api/
+
+Sitemap: https://1515client.de/sitemap.xml

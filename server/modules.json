@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "categories": [
+    {
+      "name": "Combat",
+      "modules": [
+        "KillAura",
+        "CrystalAura",
+        "Surround",
+        "AutoTrap",
+        "AutoTotem"
+      ]
+    },
+    {
+      "name": "Movement",
+      "modules": [
+        "Sprint",
+        "Speed",
+        "Flight",
+        "BoatFly",
+        "NoFall",
+        "Velocity",
+        "Scaffold"
+      ]
+    },
+    {
+      "name": "Render",
+      "modules": [
+        "Fullbright",
+        "EntityESP",
+        "BlockESP",
+        "StorageESP",
+        "Tracer",
+        "NoRender",
+        "CustomSky"
+      ]
+    },
+    {
+      "name": "World",
+      "modules": [
+        "XRay",
+        "ChunkFinder",
+        "Nuker"
+      ]
+    },
+    {
+      "name": "Player",
+      "modules": [
+        "AutoTool",
+        "AutoEat",
+        "Obsec"
+      ]
+    },
+    {
+      "name": "Misc",
+      "modules": [
+        "HUD",
+        "Timer",
+        "Discord"
+      ]
+    }
+  ]
+}

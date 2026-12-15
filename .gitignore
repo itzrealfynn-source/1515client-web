@@ -1,0 +1,17 @@
+# Build & Gradle
+build/
+.gradle/
+run/
+gradle/
+gradlew
+gradlew.bat
+*.jar
+!server/download/*.jar
+
+# Lokale Daten & Schluessel
+server/db.json
+server/node/
+*.bat
+*.bak
+.vercel/
+node_modules/

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "client1515",
+  "version": "${version}",
+  "name": "1515 Client",
+  "description": "1515 Client von fynn1515 - Utility-Client mit Click-GUI, ESP, BlockESP, Storage ESP, Flight, BoatFly, X-Ray, Chunk Finder und Login.",
+  "authors": [
+    "fynn1515"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "de.nova.client.NovaClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

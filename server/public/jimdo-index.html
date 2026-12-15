@@ -1,0 +1,127 @@
+<!-- ===== 1515client · Seite "Start" =====
+     In Jimdo: Widget "HTML/Code einbetten" anlegen und diesen Block einfuegen. -->
+<div class="j1515 j1515-index">
+<style>
+
+.j1515 { --bg:#0A0D12; --panel:#11161E; --card:#151B25; --card-hover:#1A222E; --line:#232C3A;
+  --text:#E8EEF7; --muted:#8B98A8; --muted-2:#5E6B7C; --accent:#4DD0E1; --accent-2:#5A7FB5;
+  background: radial-gradient(900px 500px at 10% -10%, rgba(77,208,225,.10), transparent 60%), var(--bg);
+  color: var(--text); font: 15px/1.55 "Inter","Segoe UI",system-ui,sans-serif;
+  border-radius: 16px; padding: 8px 0 24px; margin: 0 auto; max-width: 1080px; }
+.j1515 *, .j1515 *::before, .j1515 *::after { box-sizing: border-box; }
+.j1515 a { color: inherit; text-decoration: none; }
+.j1515 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+
+
+.j1515
+.card{background:var(--card);padding:30px 30px 24px;border-radius:16px;width:min(440px,100%);box-shadow:0 20px 60px #000a;border:1px solid #1f2836}
+h1{margin:0 0 2px;color:var(--accent);font-size:24px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 18px}
+label{display:block;font-size:12px;color:var(--mut);margin:14px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #2b3445;background:#0b0f15;color:var(--fg);font-size:15px}
+input:focus{outline:none;border-color:var(--accent)}
+button{width:100%;padding:12px;margin-top:14px;border-radius:9px;border:0;background:var(--accent);color:#04222a;font-weight:700;font-size:15px;cursor:pointer}
+button.discord{background:var(--discord);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+.msg{min-height:1.5em;margin-top:12px;font-size:13.5px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hint{margin-top:18px;font-size:12.5px;color:var(--mut);line-height:1.6;border-top:1px solid #1f2836;padding-top:14px}
+.hint b{color:var(--fg)}
+h2{font-size:16px;margin:0 0 10px;color:var(--fg)}
+.features{border-top:1px solid #1f2836;padding-top:14px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.feat{background:#0b0f15;border:1px solid #1f2836;border-radius:9px;padding:8px 10px;font-size:12px;color:var(--mut);line-height:1.45}
+.feat b{display:block;color:var(--accent);font-size:12.5px;margin-bottom:2px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions button{margin-top:0}
+.actions .primary{background:var(--accent);color:#04222a}
+.warn{color:#ff9b93;font-size:11.5px;margin:10px 0 0;line-height:1.5}
+#loginBox{margin-top:16px;border-top:1px solid #1f2836;padding-top:6px}
+
+header{display:flex;align-items:center;gap:26px;padding:16px 40px;max-width:1400px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px}
+.logo .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#5a7fb5);display:grid;place-items:center;color:#0a1018;font-size:10px;font-weight:900;letter-spacing:-.6px;box-shadow:0 0 0 1px #ffffff22,0 4px 14px #00000055}
+nav{display:flex;gap:22px;margin-left:40px;font-size:14px}
+nav a{color:var(--mut);text-decoration:none}
+nav a.on,nav a:hover{color:var(--fg)}
+.top{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.pill{background:var(--accent);color:#0a1018;padding:9px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:13px}
+.hero{min-height:calc(100vh - 90px);display:grid;place-items:center;text-align:center;padding:0 20px 60px}
+.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.03;letter-spacing:-2px;margin:0 0 16px;font-weight:800}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{color:var(--mut);font-size:16px;margin:0 0 30px}
+.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .btns a,.hero .btns button{width:auto;margin:0;padding:14px 30px;border-radius:999px;font-size:14.5px;text-decoration:none;display:inline-block}
+.hero .btns .ghost{background:transparent;border:1px solid #2a3646;color:var(--fg)}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:20}
+.modal.on{display:grid}
+.card{background:var(--card);padding:30px 30px 24px;border-radius:16px;width:min(440px,100%);box-shadow:0 20px 60px #000a;border:1px solid #1f2836;position:relative}
+.card .x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;width:auto;padding:0;margin:0}
+h1.cardtitle{margin:0 0 2px;color:var(--accent);font-size:24px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 6px}
+label{display:block;font-size:12px;color:var(--mut);margin:14px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #2b3445;background:#0b0f15;color:var(--fg);font-size:15px}
+input:focus{outline:none;border-color:var(--accent)}
+.card button{width:100%;padding:12px;margin-top:14px;border-radius:9px;border:0;background:var(--accent);color:#0a1018;font-weight:700;font-size:15px;cursor:pointer}
+.card button.discord{background:var(--discord);color:#fff}
+.msg{min-height:1.4em;margin-top:10px;font-size:13.5px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hint{margin-top:14px;font-size:12px;color:var(--mut);line-height:1.6;border-top:1px solid #1f2836;padding-top:12px}
+
+/* --- Animationen --- */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:.9}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.anim{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.hero .halo{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(120px);background:radial-gradient(circle,#2b4a72 0%,transparent 65%);animation:glow 7s ease-in-out infinite;z-index:-1}
+.hero{position:relative;overflow:hidden}
+.hero .btns a,.hero .btns button{transition:transform .2s,filter .2s,background .2s,border-color .2s}
+.hero .btns a:hover,.hero .btns button:hover{transform:translateY(-3px);filter:brightness(1.1)}
+nav a{position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;bottom:-5px;height:1.5px;width:0;background:var(--accent);transition:width .25s}
+nav a:hover::after{width:100%}
+.pill{transition:transform .2s,filter .2s}
+.pill:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.modal{animation:none;backdrop-filter:blur(3px)}
+.modal.on{animation:fade .22s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal.on .card{animation:pop .28s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.hero h1{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.hero p{animation:rise .7s .1s cubic-bezier(.2,.8,.2,1) both}
+.hero .btns{animation:rise .7s .2s cubic-bezier(.2,.8,.2,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+<section class="hero">
+  <div class="halo"></div>
+  <div>
+    <h1>Der <em>stärkste</em><br>Client</h1>
+    <p>27 Module. Crystal-PvP. CustomSky. Gebaut für Minecraft 1.21.11 · von fynn1515.</p>
+    <div class="btns">
+      <a href="/zugang" style="background:var(--accent);color:#0a1018;font-weight:700">Jetzt holen</a>
+      <button class="ghost" id="openLogin">Anmelden</button>
+      <button class="ghost" id="openDiscord">Discord</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <button class="x" id="closeLogin">×</button>
+    <h1 class="cardtitle">1515client</h1>
+    <p class="sub">Anmelden – ein Zugang, ein Gerät</p>
+    <label for="u">Benutzername</label>
+    <input id="u" autocomplete="username" placeholder="dein Name">
+    <label for="p">Passwort</label>
+    <input id="p" type="password" autocomplete="current-password" placeholder="••••••••">
+    <button id="b">Anmelden</button>
+    <button class="discord" id="dc">Zugang anfragen (Discord)</button>
+    <div id="msg" class="msg"></div>
+    <div class="hint">Noch keinen Zugang? Schreib <b style="color:var(--fg)">fynn1515</b> auf Discord.
+      Ein Zugang kann immer nur von <b style="color:var(--fg)">einer Person</b> gleichzeitig genutzt werden.</div>
+  </div>
+</div>
+</div>
+<!-- ===== Ende Start ===== -->

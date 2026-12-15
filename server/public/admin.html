@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Admin-Panel des 1515client: wer online ist, wie lange und was gerade gespielt wird.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://1515client.de/admin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1515client">
+<meta property="og:title" content="1515client – Admin">
+<meta property="og:description" content="Admin-Panel des 1515client: wer online ist, wie lange und was gerade gespielt wird.">
+<meta property="og:url" content="https://1515client.de/admin">
+<meta name="twitter:card" content="summary">
+<title>1515client – Admin</title>
+<style>
+:root{--bg:#0e1117;--card:#161b24;--card2:#1b2230;--fg:#e6edf3;--accent:#4dd0e1;--mut:#8b98a8;--ok:#7ee787;--bad:#ff7b72}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg)}
+h1{color:var(--accent);margin:0 0 4px;font-size:24px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 18px}
+h2{margin:28px 0 10px;font-size:17px}
+input,button,select{padding:9px 11px;border-radius:8px;border:1px solid #2b3445;background:#0b0f15;color:var(--fg);font-size:14px}
+button{background:var(--accent);color:#04222a;font-weight:700;border:0;cursor:pointer}
+button.ghost{background:#1d2634;color:var(--fg);font-weight:500}
+button.warn{background:#ff7b72;color:#2a0606}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.stat{background:var(--card);border:1px solid #1f2836;border-radius:12px;padding:12px 16px;min-width:130px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{color:var(--mut);font-size:12px}
+.stat.live b{color:var(--ok)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #222a38;font-size:13.5px;white-space:nowrap}
+th{color:var(--mut);font-weight:600}
+tr.me td{background:#132029}
+.banned{color:var(--bad)}.online{color:var(--ok);font-weight:600}
+.off{color:var(--mut)}
+#err{color:var(--bad);margin-left:8px}
+.note{color:var(--mut);font-size:12.5px;margin-top:8px}
+.card{background:var(--card);border:1px solid #1f2836;border-radius:12px;padding:16px;margin-top:10px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style></head><body>
+<h1>1515client – Admin</h1>
+<p class="sub">Nur für fynn1515 · live alle 5 Sekunden aktualisiert</p>
+
+<div id="login" class="row">
+  <input id="u" placeholder="Admin-Name" autocomplete="username">
+  <input id="p" type="password" placeholder="Passwort" autocomplete="current-password">
+  <button id="b">Anmelden</button><span id="err"></span>
+</div>
+
+<div id="dash" hidden>
+  <div class="stats">
+    <div class="stat live"><b id="onlineCount">0</b><span>gerade online</span></div>
+    <div class="stat"><b id="userCount">0</b><span>Zugänge insgesamt</span></div>
+    <div class="stat"><b id="bannedCount">0</b><span>gesperrt</span></div>
+  </div>
+
+  <h2>Gerade online</h2>
+  <div class="wrap"><table id="onlineTable"></table></div>
+
+  <h2>Zugang erstellen / aktivieren</h2>
+  <div class="card">
+    <div class="row">
+      <input id="nu" placeholder="Benutzername (z. B. konto1)" maxlength="16">
+      <input id="np" placeholder="Passwort (z. B. 2)" maxlength="100">
+      <button id="bNew">Zugang erstellen</button>
+    </div>
+    <div id="newMsg" class="note"></div>
+    <div class="note">Name 3–16 Zeichen (a–z, 0–9, _). Das Passwort darf kurz sein – es zählt nur, dass die Person es kennt.</div>
+  </div>
+
+  <h2>Alle Zugänge</h2>
+  <div class="wrap"><table id="users"></table></div>
+
+  <h2>Letzte Anmeldungen</h2>
+  <div class="wrap"><table id="logins"></table></div>
+
+  <p class="note"><button class="ghost" id="out">Abmelden</button></p>
+</div>
+
+<script>
+let token = sessionStorage.getItem('t');
+const $ = id => document.getElementById(id);
+const fmt = s => s ? new Date(s).toLocaleString('de-DE') : '–';
+const ago = s => {
+  if (!s) return '–';
+  const d = Math.max(0, Date.now() - new Date(s).getTime()) / 1000;
+  if (d < 60) return 'gerade eben';
+  if (d < 3600) return Math.floor(d / 60) + ' Min';
+  if (d < 86400) return Math.floor(d / 3600) + ' Std';
+  return Math.floor(d / 86400) + ' Tage';
+};
+function cell(tr, text, cls) { const td = document.createElement('td'); td.textContent = text ?? '–'; if (cls) td.className = cls; tr.appendChild(td); return td; }
+function head(t, cols) { t.replaceChildren(); const tr = t.insertRow(); cols.forEach(c => { const th = document.createElement('th'); th.textContent = c; tr.appendChild(th); }); }
+function leer(t, text, cols) { head(t, cols); const tr = t.insertRow(); const td = tr.insertCell(); td.colSpan = cols.length; td.textContent = text; td.className = 'off'; td.style.textAlign = 'center'; td.style.padding = '16px'; }
+function dauer(iso) {
+  if (!iso) return '–';
+  let s = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 1000));
+  const t = (n) => String(n).padStart(2, '0');
+  if (s < 60) return s + ' s';
+  if (s < 3600) return Math.floor(s / 60) + ' Min';
+  if (s < 86400) return Math.floor(s / 3600) + ' Std ' + t(Math.floor((s % 3600) / 60)) + ' Min';
+  return Math.floor(s / 86400) + ' T ' + t(Math.floor((s % 86400) / 3600)) + ' Std';
+}
+
+/** Was macht die Person gerade: Singleplayer, Multiplayer (Server) oder im Menue. */
+function aktivHtml(u) {
+  if (u.kind === 'web') return '<span class="off">im Dashboard (Web)</span>';
+  const v = u.clientVersion ? ' <span class="off">v' + esc(u.clientVersion) + '</span>' : '';
+  if (u.mode === 'multiplayer') {
+    const srv = u.server ? esc(u.server) : 'Server unbekannt';
+    return '<span class="online">Multiplayer</span> <b>' + srv + '</b>' + v;
+  }
+  if (u.mode === 'singleplayer') {
+    const w = u.world ? ' <b>' + esc(u.world) + '</b>' : '';
+    return '<span class="online">Singleplayer</span>' + w + v;
+  }
+  return '<span class="off">im Menue</span>' + v;
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+const auth = () => ({ 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' });
+
+async function api(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: auth(), body: JSON.stringify(body || {}) });
+  let j = {}; try { j = await r.json(); } catch {}
+  return { ok: r.ok, j };
+}
+
+async function load() {
+  const r = await fetch('/api/admin/data', { headers: auth() });
+  if (!r.ok) { sessionStorage.removeItem('t'); $('login').hidden = false; $('dash').hidden = true; return; }
+  const d = await r.json();
+  $('login').hidden = true; $('dash').hidden = false;
+  const on = d.users.filter(u => u.online);
+  $('onlineCount').textContent = on.length;
+  $('userCount').textContent = d.users.length;
+  $('bannedCount').textContent = d.users.filter(u => u.banned).length;
+
+  // --- gerade online ---
+  if (!on.length) leer($('onlineTable'), 'Gerade ist niemand mit seinem Zugang angemeldet.', ['Benutzer', 'Minecraft-Name', 'Online', 'Gerade', 'Seit', 'Zuletzt aktiv']);
+  else {
+    head($('onlineTable'), ['Benutzer', 'Minecraft-Name', 'Online', 'Gerade', 'Seit', 'Zuletzt aktiv']);
+    on.forEach(u => { const tr = $('onlineTable').insertRow();
+      cell(tr, u.name, 'online');
+      cell(tr, u.mcName);
+      cell(tr, dauer(u.since), 'online');
+      const td = cell(tr, '');
+      td.innerHTML = aktivHtml(u);
+      cell(tr, u.modeSince ? 'dort seit ' + dauer(u.modeSince) : '–');
+      cell(tr, ago(u.lastSeen));
+    });
+  }
+
+  // --- alle Zugänge ---
+  head($('users'), ['Benutzer', 'Minecraft-Name', 'Status', 'Registriert', 'Zuletzt aktiv', 'Logins', 'Aktionen']);
+  d.users.forEach(u => {
+    const tr = $('users').insertRow();
+    if (u.admin) tr.className = 'me';
+    cell(tr, u.name);
+    cell(tr, u.mcName);
+    const st = u.admin ? 'Admin' : u.online ? 'online' : u.banned ? 'gesperrt' : 'frei';
+    cell(tr, st, u.banned ? 'banned' : u.online ? 'online' : 'off');
+    cell(tr, fmt(u.created));
+    cell(tr, u.lastSeen ? ago(u.lastSeen) : '–');
+    cell(tr, u.loginCount);
+    const td = cell(tr, '');
+    if (!u.admin) {
+      const pw = document.createElement('button');
+      pw.textContent = 'Passwort setzen'; pw.className = 'ghost';
+      pw.onclick = async () => {
+        const neu = prompt('Neues Passwort für „' + u.name + '“ (mind. 1 Zeichen):', '');
+        if (neu === null) return;
+        const { ok, j } = await api('/api/admin/password', { username: u.name, password: neu });
+        alert(ok ? 'Passwort gesetzt. Der Zugang ist jetzt aktiv.' : (j.error || 'Fehler'));
+        load();
+      };
+      const ban = document.createElement('button');
+      ban.textContent = u.banned ? 'Entsperren' : 'Sperren';
+      ban.className = u.banned ? 'ghost' : 'warn';
+      ban.style.marginLeft = '6px';
+      ban.onclick = async () => { await api('/api/admin/ban', { username: u.name, banned: !u.banned }); load(); };
+      const del = document.createElement('button');
+      del.textContent = 'Löschen'; del.className = 'ghost'; del.style.marginLeft = '6px';
+      del.onclick = async () => { if (confirm('Zugang „' + u.name + '“ wirklich löschen?')) { await api('/api/admin/delete', { username: u.name }); load(); } };
+      td.append(pw, ban, del);
+    }
+  });
+
+  head($('logins'), ['Zeit', 'Benutzer', 'Minecraft-Name']);
+  d.logins.forEach(l => { const tr = $('logins').insertRow(); cell(tr, fmt(l.time)); cell(tr, l.user); cell(tr, l.mcName); });
+}
+
+$('b').onclick = async () => {
+  const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: $('u').value.trim(), password: $('p').value }) });
+  const j = await r.json();
+  if (r.ok) { token = j.token; sessionStorage.setItem('t', token); $('err').textContent = ''; load(); }
+  else $('err').textContent = j.error || 'Fehler';
+};
+
+$('bNew').onclick = async () => {
+  const name = $('nu').value.trim(), pw = $('np').value;
+  const { ok, j } = await api('/api/admin/user', { username: name, password: pw });
+  $('newMsg').textContent = ok ? 'Zugang „' + name + '“ erstellt und aktiv. Passwort: ' + pw : (j.error || 'Fehler');
+  $('newMsg').className = 'note ' + (ok ? 'ok' : 'bad');
+  if (ok) { $('nu').value = ''; $('np').value = ''; load(); }
+};
+
+$('out').onclick = () => { sessionStorage.removeItem('t'); token = null; location.reload(); };
+
+// Live: Zeiten laufen mit (jede Sekunde neu zeichnen), Daten alle 10 s nachladen
+let letzteDaten = null;
+const ladeAlt = load;
+load = async function () { await ladeAlt(); };
+setInterval(() => { if (token) ladeAlt(); }, 10000);
+
+if (token) load();
+setInterval(() => token && load(), 5000);
+</script></body></html>

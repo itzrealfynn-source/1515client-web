@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="So bekommst du Zugang zum 1515client: über die Website oder per Discord-DM an fynn1515. Kein freier Download, ein Zugang = eine Person.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://1515client.de/zugang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1515client">
+<meta property="og:title" content="1515client – Zugang anfragen">
+<meta property="og:description" content="So bekommst du Zugang zum 1515client: über die Website oder per Discord-DM an fynn1515. Kein freier Download, ein Zugang = eine Person.">
+<meta property="og:url" content="https://1515client.de/zugang">
+<meta name="twitter:card" content="summary">
+<title>1515client – Zugang anfragen</title>
+<style>
+:root{--bg:#080b11;--card:#0f141d;--card2:#121926;--fg:#eaf2fa;--accent:#a8c6e8;--mut:#7d8b9c;--ok:#3ddc97;--discord:#5865f2}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 520px at 50% -8%,#16233a 0%,var(--bg) 60%);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:26px;padding:16px 40px;max-width:1400px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px}
+.logo .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#5a7fb5);display:grid;place-items:center;color:#0a1018;font-size:10px;font-weight:900;letter-spacing:-.6px;box-shadow:0 0 0 1px #ffffff22,0 4px 14px #00000055}
+nav{display:flex;gap:22px;margin-left:40px;font-size:14px}
+nav a{color:var(--mut);text-decoration:none}nav a.on,nav a:hover{color:var(--fg)}
+.top{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.pill{background:var(--accent);color:#0a1018;padding:9px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:13px}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.anim{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.2px;margin:0 0 10px;text-align:center}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{color:var(--mut);text-align:center;margin:0 0 30px;font-size:15px}
+.card{background:var(--card);border:1px solid #1a2432;border-radius:18px;padding:26px 28px;margin-bottom:16px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#2c3d54}
+.steps{display:grid;gap:12px;margin-top:4px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card2);border:1px solid #1a2432;border-radius:12px;padding:14px 16px;transition:transform .2s,border-color .2s}
+.step:hover{transform:translateX(4px);border-color:#2f4560}
+.num{flex:0 0 28px;height:28px;border-radius:9px;background:#1a2433;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--accent)}
+.step b{display:block;font-size:14px;margin-bottom:3px}
+.step p{margin:0;color:var(--mut);font-size:13px;line-height:1.55}
+.dcname{display:flex;align-items:center;gap:10px;background:#0b1220;border:1px solid #22334a;border-radius:11px;padding:12px 14px;margin:14px 0 6px}
+.dcname code{font-family:ui-monospace,monospace;font-size:17px;color:var(--fg);letter-spacing:.4px}
+.copy{margin-left:auto;background:#1c2a3d;border:0;color:var(--fg);border-radius:8px;padding:8px 14px;font-size:12.5px;cursor:pointer;transition:background .2s}
+.copy:hover{background:#27394f}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.primary{background:var(--discord);color:#fff}
+.btn.ghost{background:transparent;border:1px solid #2a3646;color:var(--fg)}
+.note{color:var(--mut);font-size:12.5px;line-height:1.7;margin:0}
+.warnbar{display:flex;gap:10px;align-items:center;background:#211a08;border:1px solid #4a3a14;color:#f0b429;border-radius:12px;padding:12px 16px;font-size:12.5px;margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#16233a;border:1px solid #2c3d54;color:var(--fg);padding:11px 20px;border-radius:999px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){nav{display:none}}
+
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:5px}
+input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #2b3445;background:#0b0f15;color:var(--fg);font-size:15px;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #a8c6e822}
+.lmsg{min-height:1.3em;margin-top:10px;font-size:13px;color:#ff6b6b}
+@media(max-width:640px){.formgrid{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+  <div class="logo"><div class="mark">1515</div>1515client</div>
+  <nav><a href="/">Home</a><a href="/modules">Module</a><a class="on" href="/zugang">Zugang</a><a href="/dashboard">Dashboard</a></nav>
+  <div class="top"><a class="pill" href="/dashboard">Dashboard</a></div>
+</header>
+
+<div class="wrap">
+  <h1 class="anim">Zugang <em>anfragen</em></h1>
+  <p class="sub anim" style="animation-delay:.06s">1515client gibt es nicht frei zum Download – jeder Zugang wird einzeln von fynn1515 freigegeben.</p>
+
+  <div class="card anim" id="loginCard" style="animation-delay:.09s">
+    <h2 style="margin:0 0 4px;font-size:17px">Du hast schon einen Zugang?</h2>
+    <p style="margin:0 0 14px;color:var(--mut);font-size:13px">Hier anmelden – danach geht es direkt ins Dashboard.</p>
+    <div class="formgrid">
+      <div><label for="u">Benutzername</label><input id="u" autocomplete="username" placeholder="dein Name"></div>
+      <div><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    </div>
+    <button class="btn primary" id="loginBtn" style="margin-top:14px">Anmelden</button>
+    <div id="lmsg" class="lmsg"></div>
+  </div>
+
+  <div class="card anim" style="animation-delay:.15s">
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><b>Discord öffnen und fynn1515 anschreiben</b>
+        <p>Schick eine DM an <b style="color:var(--fg)">fynn1515</b> – am besten gleich mit deinem Wunschnamen für den Zugang.</p></div></div>
+      <div class="step"><div class="num">2</div><div><b>Zugang bekommen</b>
+        <p>fynn1515 legt deinen Account an und schickt dir Benutzername + Passwort.</p></div></div>
+      <div class="step"><div class="num">3</div><div><b>Hier anmelden und herunterladen</b>
+        <p>Danach loggst du dich auf der Webseite ein – im Dashboard findest du dann den Download und alle Infos.</p></div></div>
+    </div>
+
+    <div class="dcname">
+      <span style="color:var(--mut);font-size:12.5px">Discord-Name</span>
+      <code>fynn1515</code>
+      <button class="copy" id="copy">Kopieren</button>
+    </div>
+
+    <div class="btns">
+      <a class="btn primary" id="dm" href="https://discord.com/users/fynn1515" target="_blank" rel="noopener">DM auf Discord schreiben</a>
+      <a class="btn ghost" href="/">Zurück zur Startseite</a>
+    </div>
+  </div>
+
+  <div class="card anim" style="animation-delay:.18s">
+    <div class="warnbar">⚠ Ein Zugang kann immer nur von einer Person / einem Gerät gleichzeitig genutzt werden.</div>
+    <p class="note">Du hast schon einen Zugang? Dann geht es direkt zum <a href="/dashboard" style="color:var(--accent)">Dashboard</a> und dort zum Download.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast">Name kopiert – jetzt bei Discord einfügen</div>
+<script>
+// Login -> Cookie + Token setzen, dann ins Dashboard
+const lmsg = document.getElementById('lmsg');
+async function doLogin() {
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; lmsg.textContent = '';
+  try {
+    const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: document.getElementById('u').value.trim(),
+                             password: document.getElementById('p').value, mcName: '', web: true }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.token) {
+      localStorage.setItem('t', j.token); localStorage.setItem('name', j.user);
+      lmsg.style.color = 'var(--ok)'; lmsg.textContent = 'Angemeldet – weiter zum Dashboard …';
+      location.href = '/dashboard';
+    } else {
+      lmsg.style.color = '#ff6b6b';
+      lmsg.textContent = j.error || 'Falscher Benutzername oder Passwort.';
+    }
+  } catch {
+    lmsg.style.color = '#ff6b6b'; lmsg.textContent = 'Server nicht erreichbar.';
+  }
+  btn.disabled = false;
+}
+document.getElementById('loginBtn').onclick = doLogin;
+document.getElementById('p').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+if (new URLSearchParams(location.search).get('login') === '1') {
+  lmsg.style.color = 'var(--mut)';
+  lmsg.textContent = 'Bitte erst anmelden – dann kommst du ins Dashboard.';
+  setTimeout(() => document.getElementById('u').focus(), 300);
+}
+
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText('fynn1515'); } catch {}
+  const t = document.getElementById('toast');
+  t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1900);
+};
+// Discord-App oeffnen, wenn vorhanden
+document.getElementById('dm').addEventListener('click', () => {
+  setTimeout(() => { try { location.href = 'discord://-/users/1062929834455523328'; } catch {} }, 600);
+});
+</script>
+</body></html>
