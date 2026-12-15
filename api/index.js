@@ -6,6 +6,31 @@ const CLIENT_FILE = '1515client-';
 // Adresse, unter der der Client den Server erreicht (auch fuer /client.properties)
 const PUBLIC_URL = process.env.PUBLIC_URL || ('http://localhost:' + PORT);
 const DB_FILE = path.join(os.tmpdir(), 'db.json');
+
+// ---- Dauerhafte Ablage ----
+// Mit Upstash Redis (Vercel Marketplace -> Upstash) bleiben Nutzer und Sitzungen erhalten.
+// Erkannt werden beide ueblichen Variablensaetze:
+const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
+const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
+const DB_KEY = '1515client:db';
+const useKV = Boolean(KV_URL && KV_TOKEN);
+
+async function kvGet(key) {
+  const r = await fetch(`${KV_URL}/get/${encodeURIComponent(key)}`, {
+    headers: { Authorization: `Bearer ${KV_TOKEN}` },
+  });
+  if (!r.ok) throw new Error('KV get ' + r.status);
+  const j = await r.json();
+  return j.result || null;
+}
+async function kvSet(key, value) {
+  const r = await fetch(`${KV_URL}/set/${encodeURIComponent(key)}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${KV_TOKEN}`, 'Content-Type': 'text/plain' },
+    body: value,
+  });
+  if (!r.ok) throw new Error('KV set ' + r.status);
+}
 // Ordner mit den Seiten: beim Vercel-Deploy liegt ../server/public eine Ebene hoeher
 const PUBLIC_DIR = (() => {
   const candidates = [
@@ -18,7 +43,34 @@ const PUBLIC_DIR = (() => {
 })();
 let db = { users: {}, tokens: {}, logins: [] };
 try { db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8')); } catch {}
-const save = () => fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 1));
+let pendingSave = null;
+const save = () => {
+  const json = JSON.stringify(db, null, 1);
+  try { fs.writeFileSync(DB_FILE, json); } catch {}
+  if (!useKV) return;
+  // nicht blockierend, aber Schreibvorgaenge werden gebuendelt
+  if (pendingSave) return;
+  pendingSave = setTimeout(() => {
+    pendingSave = null;
+    kvSet(DB_KEY, JSON.stringify(db)).catch(() => {});
+  }, 50);
+};
+const saveNow = async () => {
+  const json = JSON.stringify(db, null, 1);
+  try { fs.writeFileSync(DB_FILE, json); } catch {}
+  if (useKV) await kvSet(DB_KEY, json).catch(() => {});
+};
+
+/** Beim Start: Datenbank aus KV laden (dauerhaft) - sonst aus /tmp. */
+async function loadDb() {
+  if (useKV) {
+    try {
+      const raw = await kvGet(DB_KEY);
+      if (raw) { db = JSON.parse(raw); return; }
+    } catch (e) { /* faellt auf /tmp zurueck */ }
+  }
+  try { db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8')); } catch {}
+}
 const now = () => new Date().toISOString();
 
 function hash(pw, salt) { return crypto.scryptSync(pw, salt, 64).toString('hex'); }
@@ -355,8 +407,10 @@ async function handler(req, res) {
 }
 
 // ---- Vercel: als Serverless-Funktion exportieren ----
-module.exports = (req, res) => {
-  // Vercel liefert die URL bereits ohne Query
+let dbReady = null;
+module.exports = async (req, res) => {
   req.url = req.url || '/';
+  if (!dbReady) dbReady = loadDb();
+  await dbReady;
   return handler(req, res);
 };
